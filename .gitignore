@@ -1,0 +1,18 @@
+# game data and build output — never commit these
+baserom.gba
+*.gba
+*.sav
+build/
+toolchain/
+*.o
+*.elf
+*.bin
+config/discovered.json
+__pycache__/
+*.pyc
+config/units.json
+port/gen/
+
+# local links to the toolchain and the virtualenv
+/toolchain
+.venv/

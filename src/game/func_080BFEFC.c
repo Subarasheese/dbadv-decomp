@@ -1,0 +1,70 @@
+struct MapLayers {
+    unsigned char pad[0x20];
+    unsigned short ground[16];
+    unsigned short walls[16];
+    unsigned short roof[16];
+    unsigned short l4[16];
+    unsigned short l5[16];
+};
+
+struct Room {
+    unsigned char pad[4];
+    int width;
+};
+
+extern struct MapLayers *gMapLayers;
+
+#define SetCell(row, x, v) if ((x) >= 0 && ((x) >> 1) <= 15) (row)[(x) >> 1] |= (v) << (((x) & 1) * 8)
+
+void func_080BFEFC(struct Room *room)
+{
+    struct MapLayers *layers = gMapLayers;
+    unsigned short *ground = layers->ground;
+    unsigned short *walls = layers->walls;
+    unsigned short *roof = layers->roof;
+    unsigned short *l4 = layers->l4;
+    int x, i;
+
+    ground[0] |= 2;
+    walls[0] |= 9;
+    roof[0] |= 15;
+    l4[0] |= 1;
+    x = 1;
+    ground[x >> 1] |= 3 << ((x & 1) * 8);
+    walls[x >> 1] |= 10 << ((x & 1) * 8);
+    roof[x >> 1] |= 16 << ((x & 1) * 8);
+    l4[x >> 1] |= 1 << ((x & 1) * 8);
+    x++;
+    ground[x >> 1] |= 4 << ((x & 1) * 8);
+    walls[x >> 1] |= 11 << ((x & 1) * 8);
+    roof[x >> 1] |= 17 << ((x & 1) * 8);
+    l4[x >> 1] |= 1 << ((x & 1) * 8);
+    x++;
+    for (i = 0; i < room->width - 3; i++) {
+        SetCell(ground, x, 5);
+        SetCell(walls, x, 11);
+        SetCell(roof, x, 18);
+        SetCell(l4, x, 1);
+        x++;
+    }
+    if (room->width > 2) {
+        SetCell(ground, x, 6);
+        SetCell(walls, x, 12);
+        SetCell(roof, x, 19);
+        SetCell(l4, x, 1);
+        x++;
+    }
+    if (room->width > 1) {
+        SetCell(ground, x, 7);
+        SetCell(walls, x, 13);
+        SetCell(roof, x, 20);
+        SetCell(l4, x, 1);
+        x++;
+    }
+    if (room->width > 0) {
+        SetCell(ground, x, 8);
+        SetCell(walls, x, 14);
+        SetCell(roof, x, 21);
+        SetCell(l4, x, 1);
+    }
+}

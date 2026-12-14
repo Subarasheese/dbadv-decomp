@@ -1,0 +1,64 @@
+{
+  "compiler_id": "agbcc",
+  "compiler": "toolchain/agbcc/bin/agbcc",
+  "as": "toolchain/binutils/usr/bin/arm-none-eabi-as",
+  "ld": "toolchain/binutils/usr/bin/arm-none-eabi-ld",
+  "objcopy": "toolchain/binutils/usr/bin/arm-none-eabi-objcopy",
+  "rom": "baserom.gba",
+  "base": "0x08000000",
+  "flags": [
+    "-O2",
+    "-mthumb-interwork"
+  ],
+  "lift_scan_end": "0x0811855C",
+  "arm_state_entries": [
+    {
+      "name": "rom_entry",
+      "start": "0x08000000",
+      "end": "0x08000004",
+      "resumes": [
+        "0x080000F0"
+      ]
+    },
+    {
+      "name": "arm_start",
+      "start": "0x080000C0",
+      "end": "0x080000F4",
+      "resumes": [
+        "0x080000F0"
+      ]
+    },
+    {
+      "name": "irq_dispatch",
+      "start": "0x080000FC",
+      "end": "0x080001C0",
+      "irq": true
+    }
+  ],
+  "thumb_stack_call_widths": {
+    "0x080A688C": [
+      4
+    ],
+    "0x080E018C": [
+      4
+    ],
+    "0x0810D758": [
+      4
+    ]
+  },
+  "thumb_verification_step_budgets": {
+    "0x080A428C": 96000,
+    "0x080A43B4": 96000,
+    "0x080A4478": 96000,
+    "0x080A5CD4": 96000,
+    "0x080A5CF4": 96000,
+    "0x080A5D14": 96000,
+    "0x080FDCD0": 96000,
+    "0x080FE558": 96000,
+    "0x080FE5D4": 96000,
+    "0x080FE624": 96000,
+    "0x08102EF4": 32000,
+    "0x081040B0": 32000,
+    "0x081082B0": 16000
+  }
+}

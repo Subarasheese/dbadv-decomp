@@ -1,0 +1,167 @@
+{
+  "base": "0x08000000",
+  "matches": [
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "mlock.o",
+      "addr": "0x08002F8C",
+      "size": 8,
+      "trim": 0,
+      "score": 8
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "errno.o",
+      "addr": "0x080A2C68",
+      "size": 12,
+      "trim": 0,
+      "score": 8
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "sf_finite.o",
+      "addr": "0x081168F0",
+      "size": 24,
+      "trim": 0,
+      "score": 24
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "sf_isnan.o",
+      "addr": "0x08116908",
+      "size": 20,
+      "trim": 0,
+      "score": 20
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "sf_scalbn.o",
+      "addr": "0x0811691C",
+      "size": 236,
+      "trim": 0,
+      "score": 212
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "sf_copysign.o",
+      "addr": "0x08116A08",
+      "size": 20,
+      "trim": 0,
+      "score": 20
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_call_via_rX.o",
+      "addr": "0x08116A1C",
+      "size": 60,
+      "trim": 0,
+      "score": 60
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_divsi3.o",
+      "addr": "0x08116A58",
+      "size": 148,
+      "trim": 0,
+      "score": 144
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_modsi3.o",
+      "addr": "0x08116AF0",
+      "size": 208,
+      "trim": 0,
+      "score": 204
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_udivsi3.o",
+      "addr": "0x08116BC0",
+      "size": 120,
+      "trim": 0,
+      "score": 116
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_umodsi3.o",
+      "addr": "0x08116C38",
+      "size": 192,
+      "trim": 0,
+      "score": 188
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "dp-bit.o",
+      "addr": "0x08116CF8",
+      "size": 3484,
+      "trim": 0,
+      "score": 3280
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "fp-bit.o",
+      "addr": "0x08117A94",
+      "size": 2380,
+      "trim": 0,
+      "score": 2204
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_lshrdi3.o",
+      "addr": "0x081183E0",
+      "size": 52,
+      "trim": 0,
+      "score": 52
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_muldi3.o",
+      "addr": "0x08118414",
+      "size": 112,
+      "trim": 0,
+      "score": 112
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_negdi2.o",
+      "addr": "0x08118484",
+      "size": 24,
+      "trim": 0,
+      "score": 24
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "memcpy.o",
+      "addr": "0x081184A8",
+      "size": 96,
+      "trim": 0,
+      "score": 96
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "memset.o",
+      "addr": "0x08118508",
+      "size": 84,
+      "trim": 0,
+      "score": 84
+    }
+  ]
+}

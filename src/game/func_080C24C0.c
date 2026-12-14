@@ -1,0 +1,206 @@
+struct MapLayers {
+    unsigned short sky[16];
+    unsigned short ground[16];
+    unsigned short walls[16];
+    unsigned short roof[16];
+    unsigned short l4[16];
+    unsigned short l5[16];
+    unsigned short l6[16];
+    unsigned short l7[16];
+};
+
+struct Room {
+    unsigned char pad[4];
+    int width;
+};
+
+extern struct MapLayers *gMapLayers;
+
+#define SetCell(row, x, v) if ((x) >= 0 && ((x) >> 1) <= 15) (row)[(x) >> 1] |= (v) << (((x) & 1) * 8)
+
+void func_080C24C0(struct Room *room)
+{
+    struct MapLayers *layers = gMapLayers;
+    unsigned short *sky = layers->sky;
+    unsigned short *ground = layers->ground;
+    unsigned short *walls = layers->walls;
+    unsigned short *roof = layers->roof;
+    unsigned short *l4 = layers->l4;
+    unsigned short *l5 = layers->l5;
+    unsigned short *l6 = layers->l6;
+    unsigned short *l7 = layers->l7;
+    int x, i;
+    unsigned short t;
+
+    sky[0] |= 1;
+    ground[0] |= 13;
+    walls[0] |= 26;
+    roof[0] |= 33;
+    l4[0] |= 41;
+    l5[0] |= 48;
+    l6[0] |= 55;
+    l7[0] |= 67;
+    x = 1;
+    sky[x >> 1] |= 2 << ((x & 1) * 8);
+    ground[x >> 1] |= 14 << ((x & 1) * 8);
+    walls[x >> 1] |= 27 << ((x & 1) * 8);
+    roof[x >> 1] |= 34 << ((x & 1) * 8);
+    l4[x >> 1] |= 42 << ((x & 1) * 8);
+    l5[x >> 1] |= 49 << ((x & 1) * 8);
+    l6[x >> 1] |= 56 << ((x & 1) * 8);
+    l7[x >> 1] |= 68 << ((x & 1) * 8);
+    x++;
+    sky[x >> 1] |= 3 << ((x & 1) * 8);
+    ground[x >> 1] |= 15 << ((x & 1) * 8);
+    walls[x >> 1] |= 28 << ((x & 1) * 8);
+    roof[x >> 1] |= 35 << ((x & 1) * 8);
+    l4[x >> 1] |= 43 << ((x & 1) * 8);
+    l5[x >> 1] |= 50 << ((x & 1) * 8);
+    l6[x >> 1] |= 57 << ((x & 1) * 8);
+    l7[x >> 1] |= 69 << ((x & 1) * 8);
+    x++;
+    sky[x >> 1] |= 4 << ((x & 1) * 8);
+    ground[x >> 1] |= 16 << ((x & 1) * 8);
+    walls[x >> 1] |= 17 << ((x & 1) * 8);
+    roof[x >> 1] |= 36 << ((x & 1) * 8);
+    l4[x >> 1] |= 44 << ((x & 1) * 8);
+    l5[x >> 1] |= 17 << ((x & 1) * 8);
+    l6[x >> 1] |= 58 << ((x & 1) * 8);
+    l7[x >> 1] |= 70 << ((x & 1) * 8);
+    x++;
+    sky[x >> 1] |= 5 << ((x & 1) * 8);
+    ground[x >> 1] |= 17 << ((x & 1) * 8);
+    walls[x >> 1] |= 17 << ((x & 1) * 8);
+    roof[x >> 1] |= 17 << ((x & 1) * 8);
+    l4[x >> 1] |= 17 << ((x & 1) * 8);
+    l5[x >> 1] |= 17 << ((x & 1) * 8);
+    l6[x >> 1] |= 17 << ((x & 1) * 8);
+    l7[x >> 1] |= 71 << ((x & 1) * 8);
+    x++;
+    sky[x >> 1] |= 6 << ((x & 1) * 8);
+    ground[x >> 1] |= 17 << ((x & 1) * 8);
+    walls[x >> 1] |= 17 << ((x & 1) * 8);
+    roof[x >> 1] |= 17 << ((x & 1) * 8);
+    l4[x >> 1] |= 17 << ((x & 1) * 8);
+    l5[x >> 1] |= 17 << ((x & 1) * 8);
+    l6[x >> 1] |= 17 << ((x & 1) * 8);
+    l7[x >> 1] |= 72 << ((x & 1) * 8);
+    x++;
+    t = 7 << ((x & 1) * 8);
+    sky[x >> 1] |= t;
+    ground[x >> 1] |= 18 << ((x & 1) * 8);
+    walls[x >> 1] |= 17 << ((x & 1) * 8);
+    roof[x >> 1] |= 17 << ((x & 1) * 8);
+    l4[x >> 1] |= 17 << ((x & 1) * 8);
+    l5[x >> 1] |= 17 << ((x & 1) * 8);
+    l6[x >> 1] |= 59 << ((x & 1) * 8);
+    l7[x >> 1] |= 73 << ((x & 1) * 8);
+    x++;
+    for (i = 0; i < room->width; i++) {
+        switch (i & 3) {
+        case 0:
+            SetCell(sky, x, 8);
+            SetCell(ground, x, 19);
+            SetCell(walls, x, 17);
+            SetCell(roof, x, 37);
+            SetCell(l4, x, 17);
+            SetCell(l5, x, 17);
+            SetCell(l6, x, 60);
+            SetCell(l7, x, 8);
+            break;
+        case 1:
+            SetCell(sky, x, 8);
+            SetCell(ground, x, 20);
+            SetCell(walls, x, 29);
+            SetCell(roof, x, 38);
+            SetCell(l4, x, 45);
+            SetCell(l5, x, 51);
+            SetCell(l6, x, 61);
+            SetCell(l7, x, 8);
+            break;
+        case 2:
+            SetCell(sky, x, 8);
+            SetCell(ground, x, 21);
+            SetCell(walls, x, 30);
+            SetCell(roof, x, 39);
+            SetCell(l4, x, 46);
+            SetCell(l5, x, 52);
+            SetCell(l6, x, 62);
+            SetCell(l7, x, 8);
+            break;
+        case 3:
+            SetCell(sky, x, 8);
+            SetCell(ground, x, 22);
+            SetCell(walls, x, 31);
+            SetCell(roof, x, 17);
+            SetCell(l4, x, 17);
+            SetCell(l5, x, 53);
+            SetCell(l6, x, 63);
+            SetCell(l7, x, 8);
+            break;
+        }
+        x++;
+    }
+    SetCell(sky, x, 9);
+    SetCell(ground, x, 23);
+    SetCell(walls, x, 17);
+    SetCell(roof, x, 17);
+    SetCell(l4, x, 17);
+    SetCell(l5, x, 17);
+    SetCell(l6, x, 64);
+    SetCell(l7, x, 74);
+    x++;
+    SetCell(sky, x, 3);
+    SetCell(ground, x, 17);
+    SetCell(walls, x, 17);
+    SetCell(roof, x, 17);
+    SetCell(l4, x, 17);
+    SetCell(l5, x, 17);
+    SetCell(l6, x, 17);
+    SetCell(l7, x, 69);
+    x++;
+    SetCell(sky, x, 4);
+    SetCell(ground, x, 17);
+    SetCell(walls, x, 17);
+    SetCell(roof, x, 17);
+    SetCell(l4, x, 17);
+    SetCell(l5, x, 17);
+    SetCell(l6, x, 17);
+    SetCell(l7, x, 70);
+    x++;
+    SetCell(sky, x, 10);
+    SetCell(ground, x, 17);
+    SetCell(walls, x, 17);
+    SetCell(roof, x, 17);
+    SetCell(l4, x, 17);
+    SetCell(l5, x, 17);
+    SetCell(l6, x, 17);
+    SetCell(l7, x, 75);
+    x++;
+    SetCell(sky, x, 11);
+    SetCell(ground, x, 17);
+    SetCell(walls, x, 17);
+    SetCell(roof, x, 17);
+    SetCell(l4, x, 17);
+    SetCell(l5, x, 17);
+    SetCell(l6, x, 17);
+    SetCell(l7, x, 76);
+    x++;
+    SetCell(sky, x, 12);
+    SetCell(ground, x, 24);
+    SetCell(walls, x, 17);
+    SetCell(roof, x, 17);
+    SetCell(l4, x, 17);
+    SetCell(l5, x, 17);
+    SetCell(l6, x, 65);
+    SetCell(l7, x, 77);
+    x++;
+    SetCell(sky, x, 8);
+    SetCell(ground, x, 25);
+    SetCell(walls, x, 32);
+    SetCell(roof, x, 40);
+    SetCell(l4, x, 47);
+    SetCell(l5, x, 54);
+    SetCell(l6, x, 66);
+    SetCell(l7, x, 8);
+}
