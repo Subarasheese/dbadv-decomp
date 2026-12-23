@@ -96,16 +96,29 @@ from the ROM by `tools/asm_unit.py`:
 
 ## Lifting results
 
-The full run of 2026-12-23 covered 4,279 candidates and verified 4,242. Three
-more stopped on a saved case that overlaps the startup code copied to IWRAM.
-Rerun without saved cases, `0x08069CD8` and `0x080A1CAC` verified and
-`0x08071A18` missed one of its 32 branch outcomes. Eight unverified candidates
-are byte-matched, and 158 byte-matched units are not lifted at all. Together
-that is 4,410 of 4,437 functions.
+The last full run verified 4,268 of 4,278 candidates. Eight of the other ten
+are byte-matched units. The remaining two, `0x0810FA60` and its caller
+`0x0810EAB4`, failed because a unit had been registered at `0x0810FA68`, inside
+`0x0810FA60`. That unit was replaced with a byte match of the whole function
+and the affected callers were verified again. With the 168 byte-matched units,
+that covers all 4,437 functions. `verified` means equal behavior on the tested
+inputs with every reachable branch outcome covered.
 
-Coverage counts only outcomes that Z3 cannot rule out. Those proofs assume
-that memory accesses are aligned and hit mapped regions, and that the stack
-pointer lies between `0x03007800` and `0x03007F00`.
+Coverage counts only outcomes that Z3 cannot rule out; 61 functions rely on
+such a proof. The proofs assume that:
+
+- memory accesses are aligned, and accesses through a pointer hit mapped
+  memory or readable I/O registers;
+- the stack pointer lies between `0x03007800` and `0x03007F00`;
+- interrupts do not change RAM or the control registers while the function
+  runs (timers, sound, serial, DMA, key and interrupt state may change);
+- the first argument of `0x08025E7C`, `0x08088E30` and `0x0808A450` points into
+  EWRAM or IWRAM (`thumb_ram_arguments` in `config/compiler.json`). They are
+  state handlers kept at offset `0x10` of an object and called with that
+  object; `0x0805ED00` installs the last two.
+
+`0x08113CE0` copies two routines into IWRAM. The verifier accepts writes there
+only if they store the bytes already in place.
 
 ## Lifting observations
 

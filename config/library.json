@@ -8,7 +8,10 @@
       "addr": "0x080A2C68",
       "size": 12,
       "trim": 0,
-      "score": 8
+      "score": 8,
+      "symbols": {
+        "__errno": "0x080A2C68"
+      }
     },
     {
       "compiler": "agbcc",
@@ -17,7 +20,10 @@
       "addr": "0x081168F0",
       "size": 24,
       "trim": 0,
-      "score": 24
+      "score": 24,
+      "symbols": {
+        "finitef": "0x081168F0"
+      }
     },
     {
       "compiler": "agbcc",
@@ -26,7 +32,10 @@
       "addr": "0x08116908",
       "size": 20,
       "trim": 0,
-      "score": 20
+      "score": 20,
+      "symbols": {
+        "isnanf": "0x08116908"
+      }
     },
     {
       "compiler": "agbcc",
@@ -35,7 +44,10 @@
       "addr": "0x0811691C",
       "size": 236,
       "trim": 0,
-      "score": 212
+      "score": 212,
+      "symbols": {
+        "scalbnf": "0x0811691C"
+      }
     },
     {
       "compiler": "agbcc",
@@ -44,7 +56,10 @@
       "addr": "0x08116A08",
       "size": 20,
       "trim": 0,
-      "score": 20
+      "score": 20,
+      "symbols": {
+        "copysignf": "0x08116A08"
+      }
     },
     {
       "compiler": "agbcc",
@@ -53,7 +68,24 @@
       "addr": "0x08116A1C",
       "size": 60,
       "trim": 0,
-      "score": 60
+      "score": 60,
+      "symbols": {
+        "_call_via_r0": "0x08116A1C",
+        "_call_via_r1": "0x08116A20",
+        "_call_via_r2": "0x08116A24",
+        "_call_via_r3": "0x08116A28",
+        "_call_via_r4": "0x08116A2C",
+        "_call_via_r5": "0x08116A30",
+        "_call_via_r6": "0x08116A34",
+        "_call_via_r7": "0x08116A38",
+        "_call_via_r8": "0x08116A3C",
+        "_call_via_r9": "0x08116A40",
+        "_call_via_sl": "0x08116A44",
+        "_call_via_fp": "0x08116A48",
+        "_call_via_ip": "0x08116A4C",
+        "_call_via_sp": "0x08116A50",
+        "_call_via_lr": "0x08116A54"
+      }
     },
     {
       "compiler": "agbcc",
@@ -62,7 +94,10 @@
       "addr": "0x08116A58",
       "size": 148,
       "trim": 0,
-      "score": 144
+      "score": 144,
+      "symbols": {
+        "__divsi3": "0x08116A58"
+      }
     },
     {
       "compiler": "agbcc",
@@ -71,7 +106,10 @@
       "addr": "0x08116AF0",
       "size": 208,
       "trim": 0,
-      "score": 204
+      "score": 204,
+      "symbols": {
+        "__modsi3": "0x08116AF0"
+      }
     },
     {
       "compiler": "agbcc",
@@ -80,7 +118,10 @@
       "addr": "0x08116BC0",
       "size": 120,
       "trim": 0,
-      "score": 116
+      "score": 116,
+      "symbols": {
+        "__udivsi3": "0x08116BC0"
+      }
     },
     {
       "compiler": "agbcc",
@@ -89,7 +130,10 @@
       "addr": "0x08116C38",
       "size": 192,
       "trim": 0,
-      "score": 188
+      "score": 188,
+      "symbols": {
+        "__umodsi3": "0x08116C38"
+      }
     },
     {
       "compiler": "agbcc",
@@ -98,7 +142,28 @@
       "addr": "0x08116CF8",
       "size": 3484,
       "trim": 0,
-      "score": 3280
+      "score": 3280,
+      "symbols": {
+        "__pack_d": "0x08116CF8",
+        "__unpack_d": "0x08116E40",
+        "__adddf3": "0x08117184",
+        "__subdf3": "0x081171B4",
+        "__muldf3": "0x081171EC",
+        "__divdf3": "0x08117494",
+        "__fpcmp_parts_d": "0x0811761C",
+        "__cmpdf2": "0x0811771C",
+        "__eqdf2": "0x08117748",
+        "__nedf2": "0x08117794",
+        "__gtdf2": "0x081177E0",
+        "__gedf2": "0x0811782C",
+        "__ltdf2": "0x08117878",
+        "__ledf2": "0x081178C4",
+        "__floatsidf": "0x08117910",
+        "__fixdfsi": "0x0811798C",
+        "__negdf2": "0x08117A00",
+        "__make_dp": "0x08117A28",
+        "__truncdfsf2": "0x08117A50"
+      }
     },
     {
       "compiler": "agbcc",
@@ -107,7 +172,28 @@
       "addr": "0x08117A94",
       "size": 2380,
       "trim": 0,
-      "score": 2204
+      "score": 2204,
+      "symbols": {
+        "__pack_f": "0x08117A94",
+        "__unpack_f": "0x08117B4C",
+        "__addsf3": "0x08117D44",
+        "__subsf3": "0x08117D70",
+        "__mulsf3": "0x08117DA4",
+        "__divsf3": "0x08117F08",
+        "__fpcmp_parts_f": "0x08117FF4",
+        "__cmpsf2": "0x081180D8",
+        "__eqsf2": "0x08118100",
+        "__nesf2": "0x08118148",
+        "__gtsf2": "0x08118190",
+        "__gesf2": "0x081181D8",
+        "__ltsf2": "0x08118220",
+        "__lesf2": "0x08118268",
+        "__floatsisf": "0x081182B0",
+        "__fixsfsi": "0x08118310",
+        "__negsf2": "0x08118378",
+        "__make_fp": "0x0811839C",
+        "__extendsfdf2": "0x081183B4"
+      }
     },
     {
       "compiler": "agbcc",
@@ -116,7 +202,10 @@
       "addr": "0x081183E0",
       "size": 52,
       "trim": 0,
-      "score": 52
+      "score": 52,
+      "symbols": {
+        "__lshrdi3": "0x081183E0"
+      }
     },
     {
       "compiler": "agbcc",
@@ -125,7 +214,10 @@
       "addr": "0x08118414",
       "size": 112,
       "trim": 0,
-      "score": 112
+      "score": 112,
+      "symbols": {
+        "__muldi3": "0x08118414"
+      }
     },
     {
       "compiler": "agbcc",
@@ -134,7 +226,10 @@
       "addr": "0x08118484",
       "size": 24,
       "trim": 0,
-      "score": 24
+      "score": 24,
+      "symbols": {
+        "__negdi2": "0x08118484"
+      }
     },
     {
       "compiler": "agbcc",
@@ -143,7 +238,10 @@
       "addr": "0x081184A8",
       "size": 96,
       "trim": 0,
-      "score": 96
+      "score": 96,
+      "symbols": {
+        "memcpy": "0x081184A8"
+      }
     },
     {
       "compiler": "agbcc",
@@ -152,7 +250,10 @@
       "addr": "0x08118508",
       "size": 84,
       "trim": 0,
-      "score": 84
+      "score": 84,
+      "symbols": {
+        "memset": "0x08118508"
+      }
     }
   ]
 }

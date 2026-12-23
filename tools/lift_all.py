@@ -210,11 +210,17 @@ def require_mocked_callees(records, libraries=()):
     """Coverage that replaced callees with chosen results holds only if those
     callees are verified too, so demote functions until that is true.
     Matched library members and configured regions count as verified, at
-    each of their symbols."""
+    each of their symbols. So does any address inside one: both sides run the
+    same bytes from there."""
     status = {row["address"].lower(): row["status"] for row in records}
     for unit in libraries:
         for address in (unit["addr"], *unit.get("symbols", {}).values()):
             status[address.lower()] = "verified"
+    spans = [(int(unit["addr"], 0), int(unit["addr"], 0) + unit["size"]) for unit in libraries]
+    for row in records:
+        for callee in row.get("mocked_callees", ()):
+            if any(start <= int(callee, 0) < end for start, end in spans):
+                status[callee.lower()] = "verified"
     changed = True
     while changed:
         changed = False

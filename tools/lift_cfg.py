@@ -365,7 +365,7 @@ class ControlFlowLifter(Lifter):
     def __init__(self, rom, base, wide_callees=None, indirect_thunks=None, max_size=1024,
                  stack_args=None, stack_call_widths=None, void_callees=(), callback_arities=None,
                  infer_thunk_arity=False, noreturn_funcs=(), uninit_zero=None, preserve_ip_sites=(),
-                 long_branches=None):
+                 long_branches=None, ram_arguments=None):
         super().__init__(rom, base)
         # The whole image, for proofs that read data tables past the code
         # the lifter decodes; callers that have it set this.
@@ -382,6 +382,8 @@ class ControlFlowLifter(Lifter):
         self.uninit_zero = {a: set(regs) for a, regs in (uninit_zero or {}).items()}
         self.preserve_ip_sites = set(preserve_ip_sites)
         self.long_branches = {a: set(targets) for a, targets in (long_branches or {}).items()}
+        # Argument registers that hold RAM pointers, by function.
+        self.ram_arguments = ram_arguments or {}
         self.inferred_long_branches = {}
         self.tail_cache = {}
         self.partial_graph = None
@@ -975,7 +977,8 @@ class ControlFlowLifter(Lifter):
         # unreachable through memory; the verifier asks only for those its
         # tests did not reach.
         prover = (partial(prove_dead, rom=self.image, base=self.base, graph=graph,
-                                    states=self.branch_states, entry=addr)
+                                    states=self.branch_states, entry=addr,
+                                    ram_arguments=self.ram_arguments.get(addr, ()))
                   if self.branch_states is not None else None)
         return {'c': c, 'verification_c': verification_c, 'size': last - addr,
                 'symbols': {}, 'callees': callees, 'instructions': sorted(graph),

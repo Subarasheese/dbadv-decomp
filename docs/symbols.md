@@ -22,6 +22,7 @@ Units identified by origin but not yet renamed:
 | `func_0810B8EC` | `0x0810B8EC` | m4a `CgbSound` |
 | `func_08115AA0` | `0x08115AA0` | BIOS-call library `SoftReset` |
 | `func_08115AD4` | `0x08115AD4` | newlib `powf` (`w_powf.c`) |
+| `func_08115EC0` | `0x08115EC0` | newlib `__ieee754_powf` (`ef_pow.c`) |
 | `func_08116784` | `0x08116784` | newlib `rint` (`s_rint.c`) |
 
 ARM code (not in `src/`, lifted as CPU states):

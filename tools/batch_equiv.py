@@ -378,7 +378,9 @@ def main(argv=None, *, discovered=None, emulator=Emulator, sample_inputs=inputs,
                                   uninit_zero={address(a): regs for a, regs in cfg.get('thumb_uninit_zero', {}).items()},
                                   preserve_ip_sites=map(address, cfg.get('thumb_preserve_ip_sites', [])),
                                   long_branches={address(a): [address(t) for t in ts]
-                                                 for a, ts in cfg.get('thumb_long_branches', {}).items()})
+                                                 for a, ts in cfg.get('thumb_long_branches', {}).items()},
+                                  ram_arguments={address(a): tuple(regs) for a, regs
+                                                 in cfg.get('thumb_ram_arguments', {}).items()})
         for addr, regs in cfg.get('thumb_callee_args', {}).items():
             lifter.call_summaries[address(addr)] = (tuple(regs), CALL_CLOBBERS)
         fixtures = fixture_cases(args.cases_json)
@@ -427,6 +429,12 @@ def main(argv=None, *, discovered=None, emulator=Emulator, sample_inputs=inputs,
         if runner and any(runner.overlaps_executable(a, len(data)) for cases in fixtures.values()
                           for _, _, memory in cases for a, data in memory):
             raise ValueError('fixture overwrites executable startup copy')
+        if runner:
+            # Saved cases can predate a startup copy in the config. Those that
+            # overlap one cannot run; the rest still must reach every outcome.
+            seeds = {entry: [case for case in cases
+                             if not any(runner.overlaps_executable(a, len(data)) for a, data in case[2])]
+                     for entry, cases in seeds.items()}
     except (Unsupported, ValueError) as exc:
         parser.error(str(exc))
     if args.only:

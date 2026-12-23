@@ -63,6 +63,16 @@ def member_info(ar, objcopy, objdump, archive, member, tmp):
             relocs.append((int(m.group(1), 16), reloc_width(m.group(2))))
     return data, relocs
 
+def member_symbols(objdump, obj, size):
+    """Offsets of the global .text symbols of a member, by name."""
+    r = subprocess.run([objdump, '-t', '-j', '.text', obj], capture_output=True, text=True)
+    out = {}
+    for line in r.stdout.splitlines():
+        m = re.match(r'^([0-9a-fA-F]{8}) (.{7}) \.text\s+[0-9a-fA-F]+\s+(?:0x[0-9a-fA-F]+\s+)?(\S+)$', line)
+        if m and m.group(2)[0] == 'g' and int(m.group(1), 16) & ~1 < size:
+            out[m.group(3)] = int(m.group(1), 16) & ~1
+    return out
+
 def anchor_for(data, mask, length=12):
     best = (0, 0)
     i = 0
@@ -134,10 +144,13 @@ def main():
                     r = find_body(romdata, data, relocs)
                     if r:
                         start, size, score, trim = r
+                        symbols = member_symbols(objdump, os.path.join(tmp, member), size)
                         hits.append({
                             "compiler": cid, "archive": os.path.basename(archive),
                             "member": member, "addr": "0x%08X" % (base + start),
                             "size": size, "trim": trim, "score": score,
+                            "symbols": {name: "0x%08X" % (base + start + offset)
+                                        for name, offset in sorted(symbols.items(), key=lambda s: s[1])},
                         })
                 finally:
                     shutil.rmtree(tmp, ignore_errors=True)

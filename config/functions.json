@@ -3843,6 +3843,51 @@
         "func_080B64E8": "0x080B64E8",
         "func_0810ADB8": "0x0810ADB8"
       }
+    },
+    {
+      "name": "func_0810FA60",
+      "addr": "0x0810FA60",
+      "size": 12,
+      "source": "src/game/func_0810FA60.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {},
+      "callees": {}
+    },
+    {
+      "name": "func_08115EC0",
+      "addr": "0x08115EC0",
+      "size": 2002,
+      "source": "src/libm/func_08115EC0.c",
+      "flags": [
+        "-O2"
+      ],
+      "symbols": {
+        "bp": {
+          "addr": "0x08D2B928"
+        },
+        "dp_h": {
+          "addr": "0x08D2B930"
+        },
+        "dp_l": {
+          "addr": "0x08D2B938"
+        }
+      },
+      "callees": {
+        "func_08116694": "0x08116694",
+        "func_081168E4": "0x081168E4",
+        "func_0811691C": "0x0811691C",
+        "__addsf3": "0x08117D44",
+        "__subsf3": "0x08117D70",
+        "__mulsf3": "0x08117DA4",
+        "__divsf3": "0x08117F08",
+        "__gtsf2": "0x08118190",
+        "__lesf2": "0x08118268",
+        "__floatsisf": "0x081182B0",
+        "__negsf2": "0x08118378"
+      }
     }
   ]
 }

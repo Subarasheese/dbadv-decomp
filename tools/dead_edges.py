@@ -25,13 +25,23 @@ try:
 except ImportError:  # the proofs are optional
     z3 = None
 
+# Halfword offsets of I/O registers that change only when written.
+STABLE_IO = (0x0000, 0x0008, 0x000A, 0x000C, 0x000E, 0x0102, 0x0106, 0x010A, 0x010E,
+             0x0132, 0x0204, 0x0208)
+# Offsets of the I/O registers a load through a pointer may read.
+READABLE_IO = ((0x0000, 0x0010), (0x0048, 0x004C), (0x0050, 0x0054), (0x0060, 0x0066),
+               (0x0068, 0x006A), (0x006C, 0x006E), (0x0070, 0x0076), (0x0078, 0x007A),
+               (0x007C, 0x007E), (0x0080, 0x0086), (0x0088, 0x008A), (0x0090, 0x00A0),
+               (0x00B8, 0x00BC), (0x00C4, 0x00C8), (0x00D0, 0x00D4), (0x00DC, 0x00E0), (0x0100, 0x0110), (0x0120, 0x012C),
+               (0x0130, 0x0136), (0x0140, 0x0142), (0x0150, 0x015A), (0x0200, 0x0206),
+               (0x0208, 0x020A))
 # Paths grow backwards up to this many instructions.
 MAX_PATH = 160
 # Satisfiability checks, and seconds, for one outcome before it gives up.
-MAX_CHECKS = 400
-MAX_SECONDS = 60
+MAX_CHECKS = 1000
+MAX_SECONDS = 120
 # Milliseconds for one check.
-CHECK_TIMEOUT = 2000
+CHECK_TIMEOUT = 10000
 
 ROM_START, ROM_END = 0x08000000, 0x0E000000
 
@@ -206,6 +216,11 @@ class Path:
         return z3.ZeroExt(32 - 8 * width, value) if width < 4 else value
 
     @staticmethod
+    def work_ram(address):
+        return z3.Or(z3.And(z3.UGE(address, bv(0x02000000)), z3.ULT(address, bv(0x02040000))),
+                     z3.And(z3.UGE(address, bv(0x03000000)), z3.ULT(address, bv(0x03008000))))
+
+    @staticmethod
     def mapped_ram(address):
         ewram = z3.And(z3.UGE(address, bv(0x02000000)), z3.ULT(address, bv(0x02040000)))
         iwram = z3.And(z3.UGE(address, bv(0x03000000)), z3.ULT(address, bv(0x03008000)))
@@ -231,24 +246,11 @@ class Path:
 
     @staticmethod
     def mapped_io_read(address):
-        """Readable GBA I/O registers (excluding write-only BGxOFS/affine/WIN*
-        at 0x0010..0x0047, write-only DMA3 SAD/DAD at 0x00D4..0x00DB, and
-        unmapped holes)."""
+        """Readable I/O registers. Offsets, scroll and affine registers,
+        windows, the sound FIFOs, DMA addresses and unused holes are not."""
         off = address & 0xFFFF
         return z3.And(z3.Extract(31, 16, address) == 0x0400, z3.Or(
-            z3.ULT(off, 0x0010),
-            z3.And(z3.UGE(off, 0x0048), z3.ULT(off, 0x0056)),
-            z3.And(z3.UGE(off, 0x0060), z3.ULT(off, 0x0086)),
-            z3.And(z3.UGE(off, 0x0088), z3.ULT(off, 0x00A8)),
-            z3.And(z3.UGE(off, 0x00B0), z3.ULT(off, 0x00D4)),
-            z3.And(z3.UGE(off, 0x00DC), z3.ULT(off, 0x00E0)),
-            z3.And(z3.UGE(off, 0x0100), z3.ULT(off, 0x0110)),
-            z3.And(z3.UGE(off, 0x0120), z3.ULT(off, 0x012C)),
-            z3.And(z3.UGE(off, 0x0130), z3.ULT(off, 0x0136)),
-            z3.And(z3.UGE(off, 0x0140), z3.ULT(off, 0x0142)),
-            z3.And(z3.UGE(off, 0x0150), z3.ULT(off, 0x015A)),
-            z3.And(z3.UGE(off, 0x0200), z3.ULT(off, 0x020A)),
-        ))
+            [z3.And(z3.UGE(off, low), z3.ULT(off, high)) for low, high in READABLE_IO]))
 
     def load(self, address, width, signed):
         address = z3.simplify(address)
@@ -257,7 +259,9 @@ class Path:
         io = self.mapped_io_read(address)
         rom = z3.And(z3.UGE(address, bv(0x08000000)), z3.ULT(address, bv(0x0A000000)))
         # Non-faulting GBA memory reads must lie in a mapped region and be aligned.
-        self.constraints.append(z3.Or(det_ram, io, rom))
+        # A literal address is a deliberate access, whatever it names.
+        if not z3.is_bv_value(address):
+            self.constraints.append(z3.Or(det_ram, io, rom))
         if width > 1:
             self.constraints.append(aligned)
         if z3.is_bv_value(address):
@@ -274,15 +278,16 @@ class Path:
                      else self.read(self.mem, address, width))
         rom_value = self.read(self.rom_array, address & 0x01FFFFFF, width)
         io_off = address & 0xFFFF
-        vol_io = z3.And(io, z3.Or(
-            z3.And(z3.UGE(io_off, 0x0004), z3.ULE(io_off, 0x0007)),
-            z3.And(z3.UGE(io_off, 0x0050), z3.ULE(io_off, 0x0055)),
-            z3.And(z3.UGE(io_off, 0x00DC), z3.ULE(io_off, 0x00DF)),
-            z3.And(z3.UGE(io_off, 0x0128), z3.ULE(io_off, 0x0129)),
-            z3.And(z3.UGE(io_off, 0x0130), z3.ULE(io_off, 0x0133)),
-            z3.And(z3.UGE(io_off, 0x0200), z3.ULE(io_off, 0x0209)),
-        ))
-        nonvol_io = z3.And(io, z3.Not(vol_io))
+        # Only these registers hold still between two reads: DISPCNT, BGxCNT,
+        # TMxCNT_H, KEYCNT, IE, WAITCNT and IME. Timer counters, sound, serial, DMA, key and
+        # interrupt state can change by themselves, so each read of any other
+        # register is a new unknown.
+        stable = [io_off == at for at in STABLE_IO if at % width == 0]
+        if width < 4:
+            stable.append(io_off == 0x0200)
+        if width == 1:
+            stable.extend(io_off == at + 1 for at in (*STABLE_IO, 0x0200))
+        nonvol_io = z3.And(io, z3.Or(stable))
         dma3_hit = z3.And(address == bv(0x040000DE), self.dma3_known) if width == 2 else z3.BoolVal(False)
         value = z3.If(dma3_hit, self.dma3_val,
                       z3.If(z3.Or(det_ram, nonvol_io), ram_value,
@@ -330,7 +335,10 @@ class Path:
             self.constraints.append(aligned)
         written = self.mem
         for offset in range(width):
-            written = z3.Store(written, address + offset, z3.Extract(8 * offset + 7, 8 * offset, value))
+            # A register can drop or change written bits, so it reads back as
+            # an unknown value.
+            byte = z3.If(io, z3.BitVec(self.name('io'), 8), z3.Extract(8 * offset + 7, 8 * offset, value))
+            written = z3.Store(written, address + offset, byte)
         # Only DMA0..DMA3 control high halfwords with bit 15 set (enable bit)
         # can start a DMA transfer into RAM; a 16-bit write to DMA3CNT_H
         # (0x040000DE) with bit 15 clear disables DMA3 and stores value & 0xFFE0.
@@ -355,7 +363,10 @@ class Path:
                                             z3.If(dma3_touch, z3.BoolVal(False), self.dma3_known)))
         self.dma3_val = z3.simplify(z3.If(dma3_stop, value & bv(0xFFE0), self.dma3_val))
         fresh = z3.Array(self.name('mem'), z3.BitVecSort(32), z3.BitVecSort(8))
-        merged = z3.If(dma_start, fresh, z3.If(z3.Or(det_ram, io), written, self.mem))
+        # Video memory has no byte writes: the bus widens or drops them.
+        video = (z3.And(z3.UGE(address, bv(0x05000000)), z3.ULT(address, bv(0x08000000)))
+                 if width == 1 else z3.BoolVal(False))
+        merged = z3.If(z3.Or(dma_start, video), fresh, z3.If(z3.Or(det_ram, io), written, self.mem))
         self.mem = z3.simplify(merged)
 
     # -- operands ----------------------------------------------------
@@ -692,14 +703,16 @@ def has_escaped_sp(graph):
     return False
 
 
-def satisfiable(rom, base, graph, states, sequence, taken):
+def satisfiable(rom, base, graph, states, sequence, taken, ram_arguments=()):
     """Whether the path sequence (addresses, ending at the branch) can end
-    with the branch going to taken."""
+    with the branch going to taken. ram_arguments are the registers that hold
+    work RAM pointers where the sequence starts."""
     path = Path(rom, base)
     path.sp_escaped = has_escaped_sp(graph)
     sp = path.regs[13]
     start = [facts(path, states, sequence[0], value_condition),
-             sp & 3 == 0, z3.UGE(sp, 0x03007800), z3.ULE(sp, 0x03007F00)]
+             sp & 3 == 0, z3.UGE(sp, 0x03007800), z3.ULE(sp, 0x03007F00),
+             *(path.work_ram(path.regs[index]) for index in ram_arguments)]
     try:
         for index, pc in enumerate(sequence):
             following = sequence[index + 1] if index + 1 < len(sequence) else taken
@@ -985,7 +998,7 @@ def prove_cheaply(edge, graph, predecessors, entry, prove, deadline, depth=0, ac
         active.discard(edge)
 
 
-def prove_dead(edge, *, rom, base, graph, states, entry, excluded=frozenset()):
+def prove_dead(edge, *, rom, base, graph, states, entry, ram_arguments=(), excluded=frozenset()):
     """True if the branch outcome edge = (pc, target) is unreachable.
 
     Paths that use an edge in excluded are not followed. That proves
@@ -993,6 +1006,9 @@ def prove_dead(edge, *, rom, base, graph, states, entry, excluded=frozenset()):
     with excluded=S, none of them is ever taken, because the run up to the
     first one taken would be a path that avoids S. verify_lift checks the
     set it asks about that way, dropping outcomes until all of it holds.
+
+    ram_arguments lists the argument registers known to point into
+    EWRAM or IWRAM.
     """
     pc, target = edge
     if z3 is None or isinstance(target, bool) or pc not in graph:
@@ -1025,7 +1041,8 @@ def prove_dead(edge, *, rom, base, graph, states, entry, excluded=frozenset()):
         checks += 1
         if checks > MAX_CHECKS or time.monotonic() > deadline:
             return False
-        if not satisfiable(rom, base, graph, states, sequence, target):
+        if not satisfiable(rom, base, graph, states, sequence, target,
+                           ram_arguments if sequence[0] == entry else ()):
             continue
         first = sequence[0]
         earlier = predecessors.get(first, ())

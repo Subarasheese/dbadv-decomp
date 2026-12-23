@@ -1,7 +1,7 @@
 # dbadv-decomp
 
-![C-Equivalent](https://img.shields.io/badge/C--equivalent-99.4%25-brightgreen?style=flat-square)
-![Byte-Matched](https://img.shields.io/badge/byte--matched-4.89%25%20(166%2F3396)-blue?style=flat-square)
+![C-Equivalent](https://img.shields.io/badge/C--equivalent-100%25-brightgreen?style=flat-square)
+![Byte-Matched](https://img.shields.io/badge/byte--matched-4.95%25%20(168%2F3396)-blue?style=flat-square)
 ![Named Symbols](https://img.shields.io/badge/named%20symbols-8-purple?style=flat-square)
 ![ROM Rebuild](https://img.shields.io/badge/ROM%20rebuild-byte--identical-brightgreen?style=flat-square)
 
@@ -16,15 +16,16 @@ The cartridge builds **byte for byte** from this tree. The original compiler is
 
 ![Decompilation Progress](docs/progress.svg)
 
-- **99.4% C-equivalent**: 4,410 of the 4,437 Thumb and ARM functions the
+- **100% C-equivalent**: all 4,437 of the Thumb and ARM functions the
   lifter discovers have C that is verified equivalent, either by
   differential testing with full branch coverage (`make lift`) or by a byte
-  match. 27 functions remain, most of them partially covered. The run
+  match. This is behavioral equivalence on the tested inputs, under the
+  assumptions in the evidence page, and not a proof for every input. The run
   replayed saved passing cases, which are not all in the repository, so a
   run from a fresh clone can verify fewer. See
   [`docs/evidence.md`](docs/evidence.md#lifting-results).
-- **166 byte-matched C functions (104,922 bytes) out of 3,396 validated
-  function starts (4.89%)**. `make check` compiles every function registered
+- **168 byte-matched C functions (106,936 bytes) out of 3,396 validated
+  function starts (4.95%)**. `make check` compiles every function registered
   in `config/functions.json`; `make progress` takes its denominator from the
   ARMv4T census in `config/census.json`.
 - **17 library members** (libc, libgcc, newlib libm helpers) are matched
@@ -46,13 +47,14 @@ Selected matches include the following functions.
 | `func_08014A6C` (player update) | `0x08014A6C` | 2,392 B | `src/game/func_08014A6C.c` |
 | `func_080A96B0` | `0x080A96B0` | 2,364 B | `src/game/func_080A96B0.c` |
 | `func_0810B8EC` (m4a `CgbSound`) | `0x0810B8EC` | 1,098 B | `src/game/func_0810B8EC.c` |
+| `func_08115EC0` (newlib `__ieee754_powf`) | `0x08115EC0` | 2,002 B | `src/libm/func_08115EC0.c` |
 | `func_08115AD4` (newlib `powf`) | `0x08115AD4` | 1,004 B | `src/libm/func_08115AD4.c` |
 | `func_080C4594` | `0x080C4594` | 964 B | `src/game/func_080C4594.c` |
 | `func_080FA8EC` | `0x080FA8EC` | 868 B | `src/game/func_080FA8EC.c` |
 | `init_video_memory` | `0x080014D0` | 92 B | `src/init/init_video_memory.c` |
 | `thumb_start` | `0x0810D65C` | 18 B | `src/init/thumb_start.c` |
 
-`make units` splits the whole 16,777,216-byte ROM into 60,083 units.
+`make units` splits the whole 16,777,216-byte ROM into 60,084 units.
 `make rom-units` links the split and `make rom-c` overlays every compiled C
 unit. Both produce a byte-identical ROM.
 

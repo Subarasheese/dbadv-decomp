@@ -420,7 +420,8 @@ def verification_contract(lifter, entry, graph):
                 if len(set(step.successors)) > 1}
     outcomes = lifter.branch_outcomes(entry, graph, branches)
     prover = (partial(prove_dead, rom=lifter.image, base=lifter.base, graph=graph,
-                      states=lifter.branch_states, entry=entry)
+                      states=lifter.branch_states, entry=entry,
+                      ram_arguments=lifter.ram_arguments.get(entry, ()))
               if lifter.branch_states is not None else None)
     argument_inputs = {}
     return {

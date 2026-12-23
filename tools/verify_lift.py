@@ -1261,8 +1261,12 @@ class Emulator:
                         addr, self.rom[start:start + size], operand,
                     )
         if access == uc.UC_MEM_WRITE and self.overlaps_executable(addr, size):
-            self.abort('write to executable startup copy')
-            return
+            # The startup code installs these copies itself. Storing the bytes
+            # already there leaves the code as it was; anything else is refused.
+            word = value & ((1 << (size * 8)) - 1)
+            if bytes(emu.mem_read(addr, size)) != word.to_bytes(size, 'little'):
+                self.abort('write to executable startup copy')
+                return
         if (access == uc.UC_MEM_READ and size == 4 and not self.compiled and not self.links
                 and self.literal_reads.get(self.previous) == addr
                 and self.overlaps_executable(addr, size)):

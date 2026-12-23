@@ -1082,6 +1082,62 @@ class EquivalenceTests(unittest.TestCase):
         result = runner.verify(BASE, lift, self.compile(lift), cases, 500)
         self.assertEqual(result['status'], 'verified', result)
 
+    def test_startup_copy_accepts_only_its_own_bytes(self):
+        for value, status in ((0x46C04770, 'verified'), (0x46C04771, 'unexercised')):
+            rom = self.assemble('''
+                ldr r1, =0x03006F70
+                ldr r2, =%#x
+                str r2, [r1]
+                movs r0, #1
+                bx lr
+                .align 2
+                .pool
+                .word 0x46C04770
+            ''' % value)
+            lift = ControlFlowLifter(rom, BASE).lift(BASE)
+            runner = Emulator(rom, BASE, [(BASE + len(rom) - 4, 0x03006F70, 4, True)])
+            cases = [((n, 0, 0, 0), 0, ()) for n in range(4)]
+            result = runner.verify(BASE, lift, self.compile(lift), cases, 500)
+            self.assertEqual(result['status'], status, result)
+
+    def prove(self, body, ram_arguments=()):
+        rom = self.assemble(body)
+        lifter = ControlFlowLifter(rom, BASE, ram_arguments={BASE: ram_arguments})
+        lift = lifter.lift(BASE)
+        (pc, targets), = lift['branches'].items()
+        return lift['prove_dead']((pc, next(to for to in targets if to != pc + 2)))
+
+    def test_register_reads_are_stable_only_where_the_hardware_is(self):
+        body = '''
+            ldr r1, =%#x
+            ldrh r0, [r1]
+            ldrh r2, [r1]
+            cmp r0, r2
+            bne 1f
+            movs r0, #1
+            bx lr
+        1:  movs r0, #2
+            bx lr
+        '''
+        self.assertTrue(self.prove(body % 0x02000000))
+        self.assertTrue(self.prove(body % 0x04000132))   # KEYCNT
+        self.assertFalse(self.prove(body % 0x04000100))  # timer counter
+        self.assertFalse(self.prove(body % 0x04000130))  # KEYINPUT
+
+    def test_ram_arguments_allow_proofs_about_object_fields(self):
+        body = '''
+            ldrh r1, [r0]
+            ldrh r2, [r0]
+            cmp r1, r2
+            bne 1f
+            movs r0, #1
+            bx lr
+        1:  movs r0, #2
+            bx lr
+        '''
+        self.assertFalse(self.prove(body))
+        self.assertTrue(self.prove(body, (0,)))
+
 
 if __name__ == '__main__':
     unittest.main()
