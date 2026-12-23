@@ -4,15 +4,6 @@
     {
       "compiler": "agbcc",
       "archive": "libc.a",
-      "member": "mlock.o",
-      "addr": "0x08002F8C",
-      "size": 8,
-      "trim": 0,
-      "score": 8
-    },
-    {
-      "compiler": "agbcc",
-      "archive": "libc.a",
       "member": "errno.o",
       "addr": "0x080A2C68",
       "size": 12,

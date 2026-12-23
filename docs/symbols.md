@@ -19,8 +19,10 @@ Units identified by origin but not yet renamed:
 | unit | address | origin |
 | --- | --- | --- |
 | `func_0810A074` | `0x0810A074` | m4a `m4a_1.s` (hand-written assembly) |
+| `func_0810B8EC` | `0x0810B8EC` | m4a `CgbSound` |
 | `func_08115AA0` | `0x08115AA0` | BIOS-call library `SoftReset` |
 | `func_08115AD4` | `0x08115AD4` | newlib `powf` (`w_powf.c`) |
+| `func_08116784` | `0x08116784` | newlib `rint` (`s_rint.c`) |
 
 ARM code (not in `src/`, lifted as CPU states):
 

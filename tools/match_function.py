@@ -14,6 +14,7 @@ first (config "cpp", else clang, else cpp). A unit looks like:
     "size": 46,
     "source": "src/game/queue.c",
     "flags": ["-mthumb-interwork", "-O2"],
+    "compiler": "toolchain/agbcc/bin/old_agbcc",   (optional override)
     "symbols": {"count": {"addr": "0x02000130"}},
     "callees": {"func_08024CEC": "0x08024CEC"}
   }
@@ -52,7 +53,8 @@ def compile_unit(root, cfg, unit, keep=False, source_text=None):
     def tp(p):
         return p if os.path.isabs(p) else os.path.join(root, p)
 
-    agbcc = tp(cfg["compiler"])
+    # Prebuilt SDK code may come from another compiler than the game code.
+    agbcc = tp(unit.get("compiler") or cfg["compiler"])
     asm = tp(cfg["as"])
     ld = tp(cfg["ld"])
     objcopy = tp(cfg["objcopy"])

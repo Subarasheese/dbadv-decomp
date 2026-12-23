@@ -1,113 +1,3848 @@
 {
   "functions": [
-    {"name": "func_08000AF8", "addr": "0x08000AF8", "size": 264, "source": "src/game/func_08000AF8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gSlots": {"addr": "0x03002C00"}, "gHd": {"addr": "0x02028C80"}, "gOut": {"addr": "0x03003C20"}}, "callees": {"func_08000928": "0x08000928", "bios_cpu_set": "0x08115A88"}},
-    {"name": "init_early_state", "addr": "0x08001424", "size": 28, "source": "src/init/init_early_state.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gEarlyState": {"addr": "0x02029F30"}}, "callees": {"init_video_memory": "0x080014D0", "sub_08001350": "0x08001350", "sub_08001468": "0x08001468"}},
-    {"name": "init_video_memory", "addr": "0x080014D0", "size": 92, "source": "src/init/init_video_memory.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gVideoState": {"addr": "0x03003C00"}, "gVideoWord0": {"addr": "0x03003BE4"}, "gVideoWord1": {"addr": "0x030030D0"}}, "callees": {"bios_cpu_set": "0x08115A88"}},
-    {"name": "early_init_wrapper", "addr": "0x0800152C", "size": 10, "source": "src/init/early_init_wrapper.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"init_early_state": "0x08001424"}},
-    {"name": "func_08001538", "addr": "0x08001538", "size": 152, "source": "src/game/func_08001538.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_080015D0": "0x080015D0", "func_080016AC": "0x080016AC", "func_080017A0": "0x080017A0", "func_08001D00": "0x08001D00", "func_08002100": "0x08002100"}},
-    {"name": "func_080030A0", "addr": "0x080030A0", "size": 44, "source": "src/game/func_080030A0.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_08002328": "0x08002328"}},
-    {"name": "func_08007118", "addr": "0x08007118", "size": 188, "source": "src/game/func_08007118.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gUnk_02027FE0": {"addr": "0x02027FE0"}}, "callees": {"func_08005ADC": "0x08005ADC", "func_08005C30": "0x08005C30"}},
-    {"name": "func_080163F4", "addr": "0x080163F4", "size": 324, "source": "src/game/func_080163F4.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_080427D0", "addr": "0x080427D0", "size": 448, "source": "src/game/func_080427D0.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_0800CF78": "0x0800CF78"}},
-    {"name": "func_0805CE24", "addr": "0x0805CE24", "size": 334, "source": "src/game/func_0805CE24.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_0800E8D8": "0x0800E8D8", "func_0805CF74": "0x0805CF74", "func_0805D3D8": "0x0805D3D8", "func_08116A20": "0x08116A20"}},
-    {"name": "func_0805D1C4", "addr": "0x0805D1C4", "size": 152, "source": "src/game/func_0805D1C4.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_08007118": "0x08007118", "func_08116A20": "0x08116A20"}},
-    {"name": "func_08069EDC", "addr": "0x08069EDC", "size": 352, "source": "src/game/func_08069EDC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRng": {"addr": "0x03006C50"}}, "callees": {"func_08005A58": "0x08005A58", "func_0806A03C": "0x0806A03C", "func_0806A1F0": "0x0806A1F0", "func_0806A728": "0x0806A728", "func_0806AC6C": "0x0806AC6C", "func_0806ACC0": "0x0806ACC0"}},
-    {"name": "func_0806A03C", "addr": "0x0806A03C", "size": 434, "source": "src/game/func_0806A03C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRng": {"addr": "0x03006C50"}}, "callees": {"func_08005A58": "0x08005A58", "func_0806A1F0": "0x0806A1F0", "func_0806A728": "0x0806A728", "func_0806A994": "0x0806A994", "func_0806AC6C": "0x0806AC6C", "func_0806ACC0": "0x0806ACC0"}},
-    {"name": "func_0806AE64", "addr": "0x0806AE64", "size": 376, "source": "src/game/func_0806AE64.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRng": {"addr": "0x03006C50"}}, "callees": {"func_08005A58": "0x08005A58", "func_0806AFDC": "0x0806AFDC", "func_0806B194": "0x0806B194", "func_0806B3D4": "0x0806B3D4", "func_0806B490": "0x0806B490", "func_0806B514": "0x0806B514", "func_0806B928": "0x0806B928"}},
-    {"name": "func_0806D970", "addr": "0x0806D970", "size": 344, "source": "src/game/func_0806D970.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRng": {"addr": "0x03006C50"}}, "callees": {"func_08005A58": "0x08005A58", "func_0806DAC8": "0x0806DAC8", "func_0806DCE8": "0x0806DCE8", "func_0806DD7C": "0x0806DD7C", "func_0806DE74": "0x0806DE74"}},
-    {"name": "func_080727D0", "addr": "0x080727D0", "size": 336, "source": "src/game/func_080727D0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gBase": {"addr": "0x08A69068"}, "gFlags": {"addr": "0x02028110"}, "gRng": {"addr": "0x03006C50"}, "gTable": {"addr": "0x08D2BAE4"}}, "callees": {"func_0805ED00": "0x0805ED00", "func_08072630": "0x08072630", "func_0810ADB8": "0x0810ADB8"}},
-    {"name": "func_08082684", "addr": "0x08082684", "size": 464, "source": "src/game/func_08082684.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRng": {"addr": "0x03006C50"}, "gB": {"addr": "0x02028110"}, "gTab": {"addr": "0x08A442B4"}}, "callees": {"func_08083000": "0x08083000", "func_080835D4": "0x080835D4", "func_08083A84": "0x08083A84", "func_08083C98": "0x08083C98"}},
-    {"name": "func_0808F30C", "addr": "0x0808F30C", "size": 480, "source": "src/game/func_0808F30C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRng": {"addr": "0x03006C50"}}, "callees": {"func_0808F4EC": "0x0808F4EC", "func_080909B4": "0x080909B4"}},
-    {"name": "func_0809573C", "addr": "0x0809573C", "size": 116, "source": "src/game/func_0809573C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gAnimEntries": {"addr": "0x08A41B74"}}},
-    {"name": "func_080A39BC", "addr": "0x080A39BC", "size": 342, "source": "src/game/func_080A39BC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gG": {"addr": "0x02029EC8"}}},
-    {"name": "get_ewram_02029ED0", "addr": "0x080A3E64", "size": 8, "source": "src/game/get_ewram_02029ED0.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "get_ewram_02024790", "addr": "0x080A5C4C", "size": 8, "source": "src/game/get_ewram_02024790.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "get_ewram_020247B0", "addr": "0x080A5C54", "size": 8, "source": "src/game/get_ewram_020247B0.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "get_ewram_020247D0", "addr": "0x080A5C5C", "size": 8, "source": "src/game/get_ewram_020247D0.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_080A8BBC", "addr": "0x080A8BBC", "size": 438, "source": "src/game/func_080A8BBC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"TU": {"addr": "0x08D2BAE4"}, "TT": {"addr": "0x08A69068"}, "TE": {"addr": "0x08D2C7E4"}, "gG": {"addr": "0x02029970"}, "gCfg": {"addr": "0x02029F30"}}, "callees": {"func_080AACA0": "0x080AACA0", "func_080AD0FC": "0x080AD0FC", "func_080B48B0": "0x080B48B0", "func_080B48D8": "0x080B48D8", "func_080B88F4": "0x080B88F4", "func_080B896C": "0x080B896C", "func_080B92AC": "0x080B92AC", "func_0810ADB8": "0x0810ADB8", "func_0810D758": "0x0810D758"}},
-    {"name": "func_080A96B0", "addr": "0x080A96B0", "size": 2364, "source": "src/game/func_080A96B0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gG": {"addr": "0x02029910"}, "gH": {"addr": "0x02029F30"}, "gKeys": {"addr": "0x02029958"}, "gBase": {"addr": "0x02029C40"}, "gTask": {"addr": "0x03003B40"}, "gDispFlags": {"addr": "0x03002BA0"}, "gSnd0": {"addr": "0x03001E00"}, "gSnd1": {"addr": "0x03001E40"}, "gSnd2": {"addr": "0x03001E80"}, "gSnd3": {"addr": "0x03001ED0"}, "gSndTab": {"addr": "0x08D2BAE4"}, "gSeDef": {"addr": "0x08A69068"}, "gDisp": {"addr": "0x03002ED0"}, "gTypeA": {"addr": "0x08D2BFF6"}, "gTileA": {"addr": "0x08D2C054"}, "gPalA": {"addr": "0x08D2C018"}, "gXA": {"addr": "0x08D2BFB6"}, "gYA": {"addr": "0x08D2BFD6"}, "gTypeB": {"addr": "0x08D2C0D4"}, "gTileB": {"addr": "0x08D2C124"}, "gRefB": {"addr": "0x08D2C0F0"}, "gXB": {"addr": "0x08D2C070"}, "gYB": {"addr": "0x08D2C089"}}, "callees": {"func_0810ADB8": "0x0810ADB8", "func_0810AF50": "0x0810AF50", "func_0810FD70": "0x0810FD70", "func_08110CA0": "0x08110CA0", "func_0811562C": "0x0811562C"}},
-    {"name": "func_080ACE50", "addr": "0x080ACE50", "size": 244, "source": "src/game/func_080ACE50.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gCurTask": {"addr": "0x03003B40"}, "gUnk_02029C44": {"addr": "0x02029C44"}, "gUnk_02029970": {"addr": "0x02029970"}}, "callees": {"func_080AC284": "0x080AC284"}},
-    {"name": "func_080BCE24", "addr": "0x080BCE24", "size": 540, "source": "src/game/func_080BCE24.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BD040", "addr": "0x080BD040", "size": 228, "source": "src/game/func_080BD040.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BD124", "addr": "0x080BD124", "size": 938, "source": "src/game/func_080BD124.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BD4D0", "addr": "0x080BD4D0", "size": 716, "source": "src/game/func_080BD4D0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BD79C", "addr": "0x080BD79C", "size": 900, "source": "src/game/func_080BD79C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BDB20", "addr": "0x080BDB20", "size": 388, "source": "src/game/func_080BDB20.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BE47C", "addr": "0x080BE47C", "size": 448, "source": "src/game/func_080BE47C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BE63C", "addr": "0x080BE63C", "size": 448, "source": "src/game/func_080BE63C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BE7FC", "addr": "0x080BE7FC", "size": 210, "source": "src/game/func_080BE7FC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BE8D0", "addr": "0x080BE8D0", "size": 222, "source": "src/game/func_080BE8D0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BE9B0", "addr": "0x080BE9B0", "size": 472, "source": "src/game/func_080BE9B0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BEB88", "addr": "0x080BEB88", "size": 464, "source": "src/game/func_080BEB88.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BED58", "addr": "0x080BED58", "size": 600, "source": "src/game/func_080BED58.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BEFB0", "addr": "0x080BEFB0", "size": 488, "source": "src/game/func_080BEFB0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BF198", "addr": "0x080BF198", "size": 472, "source": "src/game/func_080BF198.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BF370", "addr": "0x080BF370", "size": 464, "source": "src/game/func_080BF370.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BF540", "addr": "0x080BF540", "size": 384, "source": "src/game/func_080BF540.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BF6C0", "addr": "0x080BF6C0", "size": 756, "source": "src/game/func_080BF6C0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BF9B4", "addr": "0x080BF9B4", "size": 760, "source": "src/game/func_080BF9B4.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BFCAC", "addr": "0x080BFCAC", "size": 592, "source": "src/game/func_080BFCAC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080BFEFC", "addr": "0x080BFEFC", "size": 636, "source": "src/game/func_080BFEFC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C0178", "addr": "0x080C0178", "size": 472, "source": "src/game/func_080C0178.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C0350", "addr": "0x080C0350", "size": 464, "source": "src/game/func_080C0350.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C0520", "addr": "0x080C0520", "size": 384, "source": "src/game/func_080C0520.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C07A8", "addr": "0x080C07A8", "size": 948, "source": "src/game/func_080C07A8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C0B5C", "addr": "0x080C0B5C", "size": 944, "source": "src/game/func_080C0B5C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C0F0C", "addr": "0x080C0F0C", "size": 944, "source": "src/game/func_080C0F0C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C12BC", "addr": "0x080C12BC", "size": 756, "source": "src/game/func_080C12BC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C18C8", "addr": "0x080C18C8", "size": 3064, "source": "src/game/func_080C18C8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C24C0", "addr": "0x080C24C0", "size": 3104, "source": "src/game/func_080C24C0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C30E0", "addr": "0x080C30E0", "size": 2888, "source": "src/game/func_080C30E0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C4594", "addr": "0x080C4594", "size": 964, "source": "src/game/func_080C4594.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C4958", "addr": "0x080C4958", "size": 580, "source": "src/game/func_080C4958.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C4B9C", "addr": "0x080C4B9C", "size": 464, "source": "src/game/func_080C4B9C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C4E20", "addr": "0x080C4E20", "size": 674, "source": "src/game/func_080C4E20.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C50C4", "addr": "0x080C50C4", "size": 244, "source": "src/game/func_080C50C4.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C51B8", "addr": "0x080C51B8", "size": 286, "source": "src/game/func_080C51B8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gMapLayers": {"addr": "0x02029E18"}}},
-    {"name": "func_080C5694", "addr": "0x080C5694", "size": 80, "source": "src/game/func_080C5694.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_080C8118", "addr": "0x080C8118", "size": 324, "source": "src/game/func_080C8118.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gSeed": {"addr": "0x03006C50"}, "gEnt": {"addr": "0x02029970"}}, "callees": {"func_08116C38": "0x08116C38"}},
-    {"name": "func_080C84D8", "addr": "0x080C84D8", "size": 144, "source": "src/game/func_080C84D8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRand": {"addr": "0x03006C50"}}, "callees": {"func_08116C38": "0x08116C38"}},
-    {"name": "func_080CA280", "addr": "0x080CA280", "size": 372, "source": "src/game/func_080CA280.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gTblA": {"addr": "0x08A4877C"}, "gTblB": {"addr": "0x08A4870C"}}, "callees": {"func_080CA4B0": "0x080CA4B0", "func_080CA544": "0x080CA544", "func_080CBF84": "0x080CBF84", "func_080CC0C0": "0x080CC0C0", "func_080CC3C8": "0x080CC3C8", "func_080CC42C": "0x080CC42C", "func_080CC644": "0x080CC644", "func_080F134C": "0x080F134C", "func_080F13DC": "0x080F13DC", "func_080F16C0": "0x080F16C0"}},
-    {"name": "func_080DF2A0", "addr": "0x080DF2A0", "size": 188, "source": "src/game/func_080DF2A0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gCurTask": {"addr": "0x03003B40"}, "gUnk_08A4A314": {"addr": "0x08A4A314"}}, "callees": {"func_080DF35C": "0x080DF35C", "func_080E03E0": "0x080E03E0", "func_0810D894": "0x0810D894", "_call_via_r1": "0x08116A20"}},
-    {"name": "func_080E012C", "addr": "0x080E012C", "size": 94, "source": "src/game/func_080E012C.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_080E09C8", "addr": "0x080E09C8", "size": 256, "source": "src/game/func_080E09C8.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_080E012C": "0x080E012C", "func_080E087C": "0x080E087C", "func_080E0B20": "0x080E0B20", "func_080F13DC": "0x080F13DC", "func_080F16C0": "0x080F16C0"}},
-    {"name": "func_080E1144", "addr": "0x080E1144", "size": 64, "source": "src/game/func_080E1144.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gUnknown_08A4A3C8": {"addr": "0x08A4A3C8"}}, "callees": {"func_080E0D08": "0x080E0D08"}},
-    {"name": "func_080E59D0", "addr": "0x080E59D0", "size": 432, "source": "src/game/func_080E59D0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gTblA": {"addr": "0x08A4C3D8"}, "gTblC": {"addr": "0x08A4C550"}, "gCfg": {"addr": "0x08A4C5D8"}}, "callees": {"func_080E5B80": "0x080E5B80", "func_080E5C78": "0x080E5C78", "func_080E5CE4": "0x080E5CE4", "func_080E5D74": "0x080E5D74", "func_080E5F48": "0x080E5F48", "func_080E6144": "0x080E6144", "func_080F134C": "0x080F134C", "func_080F13DC": "0x080F13DC", "func_080F16C0": "0x080F16C0"}},
-    {"name": "func_080E6CF8", "addr": "0x080E6CF8", "size": 160, "source": "src/game/func_080E6CF8.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_080EDF48", "addr": "0x080EDF48", "size": 232, "source": "src/game/func_080EDF48.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gCurTask": {"addr": "0x03003B40"}, "gUnk_08A4E048": {"addr": "0x08A4E048"}, "gUnk_03003BF0": {"addr": "0x03003BF0"}, "gUnk_03002C58": {"addr": "0x03002C58"}, "gUnk_03003C00": {"addr": "0x03003C00"}}, "callees": {"func_080C996C": "0x080C996C", "func_080DFD68": "0x080DFD68", "func_080EE2D4": "0x080EE2D4", "func_080EE3F0": "0x080EE3F0", "func_0810ADB8": "0x0810ADB8"}},
-    {"name": "func_080EE5B0", "addr": "0x080EE5B0", "size": 72, "source": "src/game/func_080EE5B0.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_080EE1FC": "0x080EE1FC", "func_080F13DC": "0x080F13DC", "func_080F16C0": "0x080F16C0"}},
-    {"name": "func_080EE5F8", "addr": "0x080EE5F8", "size": 92, "source": "src/game/func_080EE5F8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gUnk_08A4E048": {"addr": "0x08A4E048"}, "gUnk_03003D10": {"addr": "0x03003D10"}, "gUnk_03002BA0": {"addr": "0x03002BA0"}}, "callees": {"func_080EE2D4": "0x080EE2D4"}},
-    {"name": "func_080EF29C", "addr": "0x080EF29C", "size": 168, "source": "src/game/func_080EF29C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gTileRuns": {"addr": "0x08A4E400"}}},
-    {"name": "func_080F0D78", "addr": "0x080F0D78", "size": 112, "source": "src/game/func_080F0D78.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gStageLimits": {"addr": "0x08A4E515"}, "gGameState": {"addr": "0x02028110"}}, "callees": {"func_080F13DC": "0x080F13DC"}},
-    {"name": "func_080F12CC", "addr": "0x080F12CC", "size": 64, "source": "src/game/func_080F12CC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gUnk_08A4E4C8": {"addr": "0x08A4E4C8"}}, "callees": {"func_080F0ED4": "0x080F0ED4"}},
-    {"name": "func_080F130C", "addr": "0x080F130C", "size": 64, "source": "src/game/func_080F130C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gUnk_08A4E480": {"addr": "0x08A4E480"}}, "callees": {"func_080F0DE8": "0x080F0DE8"}},
-    {"name": "func_080F3BD0", "addr": "0x080F3BD0", "size": 268, "source": "src/game/func_080F3BD0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gKeys": {"addr": "0x03003F6C"}, "gCur": {"addr": "0x03003B40"}, "gB": {"addr": "0x02028C80"}}, "callees": {"func_0800101C": "0x0800101C", "func_08001038": "0x08001038", "func_08001048": "0x08001048", "func_0800105C": "0x0800105C", "func_08114D70": "0x08114D70"}},
-    {"name": "func_080F3D64", "addr": "0x080F3D64", "size": 106, "source": "src/game/func_080F3D64.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_080F4080", "addr": "0x080F4080", "size": 166, "source": "src/game/func_080F4080.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_080F4128": "0x080F4128", "func_0810D758": "0x0810D758"}},
-    {"name": "func_080F5C60", "addr": "0x080F5C60", "size": 164, "source": "src/game/func_080F5C60.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gG": {"addr": "0x02029F30"}, "gKeys": {"addr": "0x03003128"}, "gTab": {"addr": "0x08A641C9"}}, "callees": {"func_0810ADB8": "0x0810ADB8", "func_081184A8": "0x081184A8"}},
-    {"name": "func_080F5EE4", "addr": "0x080F5EE4", "size": 346, "source": "src/game/func_080F5EE4.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gG": {"addr": "0x02029F30"}, "gTab": {"addr": "0x02029FC8"}, "gKeys": {"addr": "0x03003128"}, "gKeys2": {"addr": "0x03003F6C"}}, "callees": {"func_08001A8C": "0x08001A8C", "func_08002100": "0x08002100", "func_08002D34": "0x08002D34", "func_08002DD8": "0x08002DD8", "func_0810ADB8": "0x0810ADB8"}},
-    {"name": "func_080F643C", "addr": "0x080F643C", "size": 312, "source": "src/game/func_080F643C.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_0810FD70": "0x0810FD70", "func_08110CA0": "0x08110CA0", "func_081184A8": "0x081184A8"}},
-    {"name": "func_080F6FD8", "addr": "0x080F6FD8", "size": 184, "source": "src/game/func_080F6FD8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gCurTask": {"addr": "0x03003B40"}, "gUnk_03003C00": {"addr": "0x03003C00"}}, "callees": {"func_080F5094": "0x080F5094", "func_080F7090": "0x080F7090", "func_080F7118": "0x080F7118", "func_080F722C": "0x080F722C", "func_080F7508": "0x080F7508", "func_0810AEEC": "0x0810AEEC"}},
-    {"name": "func_080F88F0", "addr": "0x080F88F0", "size": 712, "source": "src/game/func_080F88F0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gBgCnt": {"addr": "0x03003120"}, "gA": {"addr": "0x03006610"}, "gB": {"addr": "0x030030F0"}, "gC": {"addr": "0x03002C58"}, "gD": {"addr": "0x02029F30"}}, "callees": {"func_080C996C": "0x080C996C", "func_080E002C": "0x080E002C", "func_080F39FC": "0x080F39FC", "func_080F3D64": "0x080F3D64", "func_080F8664": "0x080F8664", "func_080F8800": "0x080F8800", "func_080F8DD4": "0x080F8DD4", "func_080F8EF0": "0x080F8EF0", "func_080F8FE8": "0x080F8FE8", "func_080FA344": "0x080FA344", "func_0810ADB8": "0x0810ADB8", "func_0810DBF8": "0x0810DBF8", "func_081145C0": "0x081145C0", "func_08115A84": "0x08115A84"}},
-    {"name": "func_080F8BB8", "addr": "0x080F8BB8", "size": 538, "source": "src/game/func_080F8BB8.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gBgCnt": {"addr": "0x03003120"}, "gWinFlag": {"addr": "0x03006610"}, "gWin": {"addr": "0x030030F0"}, "gScr": {"addr": "0x03002C58"}, "gCfg": {"addr": "0x02029F30"}}, "callees": {"func_080C996C": "0x080C996C", "func_080E002C": "0x080E002C", "func_080F8664": "0x080F8664", "func_080F8800": "0x080F8800", "func_080F8EF0": "0x080F8EF0", "func_0810ADB8": "0x0810ADB8", "func_081145C0": "0x081145C0", "func_08115A84": "0x08115A84"}},
-    {"name": "func_080FA40C", "addr": "0x080FA40C", "size": 248, "source": "src/game/func_080FA40C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gTblA": {"addr": "0x08A64C18"}, "gTblB": {"addr": "0x08A64BF8"}}, "callees": {"func_080E002C": "0x080E002C", "func_0810D758": "0x0810D758", "bios_cpu_set": "0x08115A88"}},
-    {"name": "func_080FA8EC", "addr": "0x080FA8EC", "size": 868, "source": "src/game/func_080FA8EC.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gIdx": {"addr": "0x08A64A58"}, "gPairC18": {"addr": "0x08A64C18"}, "gPairC58": {"addr": "0x08A64C58"}, "gPairBF8": {"addr": "0x08A64BF8"}, "gPairC38": {"addr": "0x08A64C38"}, "gT16B28": {"addr": "0x08A64B28"}, "gT16A60": {"addr": "0x08A64A60"}, "gE8": {"addr": "0x08A64AE0"}, "gBF0": {"addr": "0x08A64BF0"}, "gBE8": {"addr": "0x08A64BE8"}, "gBA8": {"addr": "0x08A64BA8"}, "gB20": {"addr": "0x08A64B20"}, "gPal": {"addr": "0x08D6FE2C"}, "gFlags": {"addr": "0x03002BA0"}, "gPalBuf": {"addr": "0x03003D10"}, "gX": {"addr": "0x02028110"}}, "callees": {"func_080C89CC": "0x080C89CC", "func_080C9110": "0x080C9110", "func_080DFE48": "0x080DFE48", "func_08114668": "0x08114668"}},
-    {"name": "func_080FAC50", "addr": "0x080FAC50", "size": 212, "source": "src/game/func_080FAC50.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gCfg": {"addr": "0x02029F30"}}, "callees": {"func_080FAD24": "0x080FAD24", "func_0810D758": "0x0810D758"}},
-    {"name": "func_080FAF18", "addr": "0x080FAF18", "size": 124, "source": "src/game/func_080FAF18.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_080FAD24": "0x080FAD24"}},
-    {"name": "func_080FB070", "addr": "0x080FB070", "size": 188, "source": "src/game/func_080FB070.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gPoseTable": {"addr": "0x08A64D78"}}, "callees": {"func_0810FD70": "0x0810FD70", "func_08110CA0": "0x08110CA0"}},
-    {"name": "func_080FB12C", "addr": "0x080FB12C", "size": 180, "source": "src/game/func_080FB12C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gCfg": {"addr": "0x02029F30"}}, "callees": {"func_080FB1E0": "0x080FB1E0", "func_0810D758": "0x0810D758"}},
-    {"name": "func_080FB898", "addr": "0x080FB898", "size": 104, "source": "src/game/func_080FB898.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_080FB6C4": "0x080FB6C4", "func_080FBE30": "0x080FBE30"}},
-    {"name": "func_080FED08", "addr": "0x080FED08", "size": 140, "source": "src/game/func_080FED08.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gGame": {"addr": "0x02029F30"}}, "callees": {"func_080A81B4": "0x080A81B4", "func_080FE718": "0x080FE718"}},
-    {"name": "func_08107DD0", "addr": "0x08107DD0", "size": 172, "source": "src/game/func_08107DD0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gBufferA": {"addr": "0x03003D10"}, "gBufferB": {"addr": "0x03002ED0"}, "gFlags": {"addr": "0x03002BA0"}, "gScroll": {"addr": "0x03002C58"}, "gScreen": {"addr": "0x03003B40"}, "gFrameNext": {"addr": "0x03003F74"}, "gFrame": {"addr": "0x03003D00"}, "gPending": {"addr": "0x03006C20"}, "gModeCopy": {"addr": "0x030065E8"}, "gMode": {"addr": "0x03003F10"}}, "callees": {"func_080F28B0": "0x080F28B0", "func_0810D894": "0x0810D894", "func_0810DBF8": "0x0810DBF8", "bios_cpu_set": "0x08115A88"}},
-    {"name": "func_08108D9C", "addr": "0x08108D9C", "size": 372, "source": "src/game/func_08108D9C.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gRng": {"addr": "0x03006C50"}, "gSinTable": {"addr": "0x08D26750"}, "gTimerTable": {"addr": "0x08A6740C"}}, "callees": {"func_08108F10": "0x08108F10", "func_08116A58": "0x08116A58", "func_08116AF0": "0x08116AF0"}},
-    {"name": "func_08108FB0", "addr": "0x08108FB0", "size": 376, "source": "src/game/func_08108FB0.c", "flags": ["-O2", "-mthumb-interwork"], "symbols": {"gSin": {"addr": "0x08D26750"}, "gTab": {"addr": "0x08A6741C"}, "gRng": {"addr": "0x03006C50"}}, "callees": {"func_08109128": "0x08109128", "func_08116A58": "0x08116A58", "func_08116AF0": "0x08116AF0"}},
-    {"name": "func_0810A074", "addr": "0x0810A074", "size": 3100, "source": "src/m4a/func_0810A074.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_0810AC90": "0x0810AC90", "func_0810B10C": "0x0810B10C", "func_0810B120": "0x0810B120", "func_0810B610": "0x0810B610", "func_0810B6D8": "0x0810B6D8"}},
-    {"name": "thumb_start", "addr": "0x0810D65C", "size": 18, "source": "src/init/thumb_start.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"sub_0810C228": "0x0810C228", "early_init_wrapper": "0x0800152C", "sub_0810C90C": "0x0810C90C"}},
-    {"name": "func_0810DB04", "addr": "0x0810DB04", "size": 204, "source": "src/game/func_0810DB04.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_08114A8C", "addr": "0x08114A8C", "size": 136, "source": "src/game/func_08114A8C.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_081159E8", "addr": "0x081159E8", "size": 86, "source": "src/game/func_081159E8.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_081157C4": "0x081157C4"}},
-    {"name": "func_08115A40", "addr": "0x08115A40", "size": 62, "source": "src/game/func_08115A40.c", "flags": ["-O2", "-mthumb-interwork"], "callees": {"func_08115874": "0x08115874", "func_081159E8": "0x081159E8"}},
-    {"name": "func_08115AA0", "addr": "0x08115AA0", "size": 24, "source": "src/syscall/func_08115AA0.c", "flags": ["-O2", "-mthumb-interwork"]},
-    {"name": "func_08115AD4", "addr": "0x08115AD4", "size": 1004, "source": "src/libm/func_08115AD4.c", "flags": ["-O2"], "callees": {"__extendsfdf2": "0x081183B4", "__eqsf2": "0x08118100", "__ltsf2": "0x08118220", "__negdf2": "0x08117A00", "__muldf3": "0x081171EC", "__truncdfsf2": "0x08117A50", "__ltdf2": "0x08117878", "__nedf2": "0x08117794", "func_08115EC0": "0x08115EC0", "func_08116770": "0x08116770", "func_08116784": "0x08116784", "func_081168F0": "0x081168F0", "func_08116908": "0x08116908", "func_0811849C": "0x0811849C"}}
+    {
+      "name": "func_08000AF8",
+      "addr": "0x08000AF8",
+      "size": 264,
+      "source": "src/game/func_08000AF8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gSlots": {
+          "addr": "0x03002C00"
+        },
+        "gHd": {
+          "addr": "0x02028C80"
+        },
+        "gOut": {
+          "addr": "0x03003C20"
+        }
+      },
+      "callees": {
+        "func_08000928": "0x08000928",
+        "bios_cpu_set": "0x08115A88"
+      }
+    },
+    {
+      "name": "init_early_state",
+      "addr": "0x08001424",
+      "size": 28,
+      "source": "src/init/init_early_state.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gEarlyState": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "init_video_memory": "0x080014D0",
+        "sub_08001350": "0x08001350",
+        "sub_08001468": "0x08001468"
+      }
+    },
+    {
+      "name": "init_video_memory",
+      "addr": "0x080014D0",
+      "size": 92,
+      "source": "src/init/init_video_memory.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gVideoState": {
+          "addr": "0x03003C00"
+        },
+        "gVideoWord0": {
+          "addr": "0x03003BE4"
+        },
+        "gVideoWord1": {
+          "addr": "0x030030D0"
+        }
+      },
+      "callees": {
+        "bios_cpu_set": "0x08115A88"
+      }
+    },
+    {
+      "name": "early_init_wrapper",
+      "addr": "0x0800152C",
+      "size": 10,
+      "source": "src/init/early_init_wrapper.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "init_early_state": "0x08001424"
+      }
+    },
+    {
+      "name": "func_08001538",
+      "addr": "0x08001538",
+      "size": 152,
+      "source": "src/game/func_08001538.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_080015D0": "0x080015D0",
+        "func_080016AC": "0x080016AC",
+        "func_080017A0": "0x080017A0",
+        "func_08001D00": "0x08001D00",
+        "func_08002100": "0x08002100"
+      }
+    },
+    {
+      "name": "func_080030A0",
+      "addr": "0x080030A0",
+      "size": 44,
+      "source": "src/game/func_080030A0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_08002328": "0x08002328"
+      }
+    },
+    {
+      "name": "func_08005498",
+      "addr": "0x08005498",
+      "size": 292,
+      "source": "src/game/func_08005498.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {},
+      "callees": {
+        "_call_via_r2": "0x08116A24"
+      }
+    },
+    {
+      "name": "func_08007118",
+      "addr": "0x08007118",
+      "size": 188,
+      "source": "src/game/func_08007118.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_02027FE0": {
+          "addr": "0x02027FE0"
+        }
+      },
+      "callees": {
+        "func_08005ADC": "0x08005ADC",
+        "func_08005C30": "0x08005C30"
+      }
+    },
+    {
+      "name": "func_080163F4",
+      "addr": "0x080163F4",
+      "size": 324,
+      "source": "src/game/func_080163F4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_080427D0",
+      "addr": "0x080427D0",
+      "size": 448,
+      "source": "src/game/func_080427D0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_0800CF78": "0x0800CF78"
+      }
+    },
+    {
+      "name": "func_0805CE24",
+      "addr": "0x0805CE24",
+      "size": 334,
+      "source": "src/game/func_0805CE24.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_0800E8D8": "0x0800E8D8",
+        "func_0805CF74": "0x0805CF74",
+        "func_0805D3D8": "0x0805D3D8",
+        "func_08116A20": "0x08116A20"
+      }
+    },
+    {
+      "name": "func_0805D1C4",
+      "addr": "0x0805D1C4",
+      "size": 152,
+      "source": "src/game/func_0805D1C4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_08007118": "0x08007118",
+        "func_08116A20": "0x08116A20"
+      }
+    },
+    {
+      "name": "func_08069EDC",
+      "addr": "0x08069EDC",
+      "size": 352,
+      "source": "src/game/func_08069EDC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08005A58": "0x08005A58",
+        "func_0806A03C": "0x0806A03C",
+        "func_0806A1F0": "0x0806A1F0",
+        "func_0806A728": "0x0806A728",
+        "func_0806AC6C": "0x0806AC6C",
+        "func_0806ACC0": "0x0806ACC0"
+      }
+    },
+    {
+      "name": "func_0806A03C",
+      "addr": "0x0806A03C",
+      "size": 434,
+      "source": "src/game/func_0806A03C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08005A58": "0x08005A58",
+        "func_0806A1F0": "0x0806A1F0",
+        "func_0806A728": "0x0806A728",
+        "func_0806A994": "0x0806A994",
+        "func_0806AC6C": "0x0806AC6C",
+        "func_0806ACC0": "0x0806ACC0"
+      }
+    },
+    {
+      "name": "func_0806AE64",
+      "addr": "0x0806AE64",
+      "size": 376,
+      "source": "src/game/func_0806AE64.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08005A58": "0x08005A58",
+        "func_0806AFDC": "0x0806AFDC",
+        "func_0806B194": "0x0806B194",
+        "func_0806B3D4": "0x0806B3D4",
+        "func_0806B490": "0x0806B490",
+        "func_0806B514": "0x0806B514",
+        "func_0806B928": "0x0806B928"
+      }
+    },
+    {
+      "name": "func_0806D970",
+      "addr": "0x0806D970",
+      "size": 344,
+      "source": "src/game/func_0806D970.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08005A58": "0x08005A58",
+        "func_0806DAC8": "0x0806DAC8",
+        "func_0806DCE8": "0x0806DCE8",
+        "func_0806DD7C": "0x0806DD7C",
+        "func_0806DE74": "0x0806DE74"
+      }
+    },
+    {
+      "name": "func_080727D0",
+      "addr": "0x080727D0",
+      "size": 336,
+      "source": "src/game/func_080727D0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gBase": {
+          "addr": "0x08A69068"
+        },
+        "gFlags": {
+          "addr": "0x02028110"
+        },
+        "gRng": {
+          "addr": "0x03006C50"
+        },
+        "gTable": {
+          "addr": "0x08D2BAE4"
+        }
+      },
+      "callees": {
+        "func_0805ED00": "0x0805ED00",
+        "func_08072630": "0x08072630",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_08082684",
+      "addr": "0x08082684",
+      "size": 464,
+      "source": "src/game/func_08082684.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        },
+        "gB": {
+          "addr": "0x02028110"
+        },
+        "gTab": {
+          "addr": "0x08A442B4"
+        }
+      },
+      "callees": {
+        "func_08083000": "0x08083000",
+        "func_080835D4": "0x080835D4",
+        "func_08083A84": "0x08083A84",
+        "func_08083C98": "0x08083C98"
+      }
+    },
+    {
+      "name": "func_0808F30C",
+      "addr": "0x0808F30C",
+      "size": 480,
+      "source": "src/game/func_0808F30C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_0808F4EC": "0x0808F4EC",
+        "func_080909B4": "0x080909B4"
+      }
+    },
+    {
+      "name": "func_0809573C",
+      "addr": "0x0809573C",
+      "size": 116,
+      "source": "src/game/func_0809573C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gAnimEntries": {
+          "addr": "0x08A41B74"
+        }
+      }
+    },
+    {
+      "name": "func_080A39BC",
+      "addr": "0x080A39BC",
+      "size": 342,
+      "source": "src/game/func_080A39BC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gG": {
+          "addr": "0x02029EC8"
+        }
+      }
+    },
+    {
+      "name": "get_ewram_02029ED0",
+      "addr": "0x080A3E64",
+      "size": 8,
+      "source": "src/game/get_ewram_02029ED0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "get_ewram_02024790",
+      "addr": "0x080A5C4C",
+      "size": 8,
+      "source": "src/game/get_ewram_02024790.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "get_ewram_020247B0",
+      "addr": "0x080A5C54",
+      "size": 8,
+      "source": "src/game/get_ewram_020247B0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "get_ewram_020247D0",
+      "addr": "0x080A5C5C",
+      "size": 8,
+      "source": "src/game/get_ewram_020247D0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_080A8BBC",
+      "addr": "0x080A8BBC",
+      "size": 438,
+      "source": "src/game/func_080A8BBC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "TU": {
+          "addr": "0x08D2BAE4"
+        },
+        "TT": {
+          "addr": "0x08A69068"
+        },
+        "TE": {
+          "addr": "0x08D2C7E4"
+        },
+        "gG": {
+          "addr": "0x02029970"
+        },
+        "gCfg": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "func_080AACA0": "0x080AACA0",
+        "func_080AD0FC": "0x080AD0FC",
+        "func_080B48B0": "0x080B48B0",
+        "func_080B48D8": "0x080B48D8",
+        "func_080B88F4": "0x080B88F4",
+        "func_080B896C": "0x080B896C",
+        "func_080B92AC": "0x080B92AC",
+        "func_0810ADB8": "0x0810ADB8",
+        "func_0810D758": "0x0810D758"
+      }
+    },
+    {
+      "name": "func_080A96B0",
+      "addr": "0x080A96B0",
+      "size": 2364,
+      "source": "src/game/func_080A96B0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gG": {
+          "addr": "0x02029910"
+        },
+        "gH": {
+          "addr": "0x02029F30"
+        },
+        "gKeys": {
+          "addr": "0x02029958"
+        },
+        "gBase": {
+          "addr": "0x02029C40"
+        },
+        "gTask": {
+          "addr": "0x03003B40"
+        },
+        "gDispFlags": {
+          "addr": "0x03002BA0"
+        },
+        "gSnd0": {
+          "addr": "0x03001E00"
+        },
+        "gSnd1": {
+          "addr": "0x03001E40"
+        },
+        "gSnd2": {
+          "addr": "0x03001E80"
+        },
+        "gSnd3": {
+          "addr": "0x03001ED0"
+        },
+        "gSndTab": {
+          "addr": "0x08D2BAE4"
+        },
+        "gSeDef": {
+          "addr": "0x08A69068"
+        },
+        "gDisp": {
+          "addr": "0x03002ED0"
+        },
+        "gTypeA": {
+          "addr": "0x08D2BFF6"
+        },
+        "gTileA": {
+          "addr": "0x08D2C054"
+        },
+        "gPalA": {
+          "addr": "0x08D2C018"
+        },
+        "gXA": {
+          "addr": "0x08D2BFB6"
+        },
+        "gYA": {
+          "addr": "0x08D2BFD6"
+        },
+        "gTypeB": {
+          "addr": "0x08D2C0D4"
+        },
+        "gTileB": {
+          "addr": "0x08D2C124"
+        },
+        "gRefB": {
+          "addr": "0x08D2C0F0"
+        },
+        "gXB": {
+          "addr": "0x08D2C070"
+        },
+        "gYB": {
+          "addr": "0x08D2C089"
+        }
+      },
+      "callees": {
+        "func_0810ADB8": "0x0810ADB8",
+        "func_0810AF50": "0x0810AF50",
+        "func_0810FD70": "0x0810FD70",
+        "func_08110CA0": "0x08110CA0",
+        "func_0811562C": "0x0811562C"
+      }
+    },
+    {
+      "name": "func_080ACE50",
+      "addr": "0x080ACE50",
+      "size": 244,
+      "source": "src/game/func_080ACE50.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCurTask": {
+          "addr": "0x03003B40"
+        },
+        "gUnk_02029C44": {
+          "addr": "0x02029C44"
+        },
+        "gUnk_02029970": {
+          "addr": "0x02029970"
+        }
+      },
+      "callees": {
+        "func_080AC284": "0x080AC284"
+      }
+    },
+    {
+      "name": "func_080BCE24",
+      "addr": "0x080BCE24",
+      "size": 540,
+      "source": "src/game/func_080BCE24.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BD040",
+      "addr": "0x080BD040",
+      "size": 228,
+      "source": "src/game/func_080BD040.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BD124",
+      "addr": "0x080BD124",
+      "size": 938,
+      "source": "src/game/func_080BD124.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BD4D0",
+      "addr": "0x080BD4D0",
+      "size": 716,
+      "source": "src/game/func_080BD4D0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BD79C",
+      "addr": "0x080BD79C",
+      "size": 900,
+      "source": "src/game/func_080BD79C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BDB20",
+      "addr": "0x080BDB20",
+      "size": 388,
+      "source": "src/game/func_080BDB20.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BE47C",
+      "addr": "0x080BE47C",
+      "size": 448,
+      "source": "src/game/func_080BE47C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BE63C",
+      "addr": "0x080BE63C",
+      "size": 448,
+      "source": "src/game/func_080BE63C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BE7FC",
+      "addr": "0x080BE7FC",
+      "size": 210,
+      "source": "src/game/func_080BE7FC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BE8D0",
+      "addr": "0x080BE8D0",
+      "size": 222,
+      "source": "src/game/func_080BE8D0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BE9B0",
+      "addr": "0x080BE9B0",
+      "size": 472,
+      "source": "src/game/func_080BE9B0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BEB88",
+      "addr": "0x080BEB88",
+      "size": 464,
+      "source": "src/game/func_080BEB88.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BED58",
+      "addr": "0x080BED58",
+      "size": 600,
+      "source": "src/game/func_080BED58.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BEFB0",
+      "addr": "0x080BEFB0",
+      "size": 488,
+      "source": "src/game/func_080BEFB0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BF198",
+      "addr": "0x080BF198",
+      "size": 472,
+      "source": "src/game/func_080BF198.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BF370",
+      "addr": "0x080BF370",
+      "size": 464,
+      "source": "src/game/func_080BF370.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BF540",
+      "addr": "0x080BF540",
+      "size": 384,
+      "source": "src/game/func_080BF540.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BF6C0",
+      "addr": "0x080BF6C0",
+      "size": 756,
+      "source": "src/game/func_080BF6C0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BF9B4",
+      "addr": "0x080BF9B4",
+      "size": 760,
+      "source": "src/game/func_080BF9B4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BFCAC",
+      "addr": "0x080BFCAC",
+      "size": 592,
+      "source": "src/game/func_080BFCAC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080BFEFC",
+      "addr": "0x080BFEFC",
+      "size": 636,
+      "source": "src/game/func_080BFEFC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C0178",
+      "addr": "0x080C0178",
+      "size": 472,
+      "source": "src/game/func_080C0178.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C0350",
+      "addr": "0x080C0350",
+      "size": 464,
+      "source": "src/game/func_080C0350.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C0520",
+      "addr": "0x080C0520",
+      "size": 384,
+      "source": "src/game/func_080C0520.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C07A8",
+      "addr": "0x080C07A8",
+      "size": 948,
+      "source": "src/game/func_080C07A8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C0B5C",
+      "addr": "0x080C0B5C",
+      "size": 944,
+      "source": "src/game/func_080C0B5C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C0F0C",
+      "addr": "0x080C0F0C",
+      "size": 944,
+      "source": "src/game/func_080C0F0C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C12BC",
+      "addr": "0x080C12BC",
+      "size": 756,
+      "source": "src/game/func_080C12BC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C18C8",
+      "addr": "0x080C18C8",
+      "size": 3064,
+      "source": "src/game/func_080C18C8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C24C0",
+      "addr": "0x080C24C0",
+      "size": 3104,
+      "source": "src/game/func_080C24C0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C30E0",
+      "addr": "0x080C30E0",
+      "size": 2888,
+      "source": "src/game/func_080C30E0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C4594",
+      "addr": "0x080C4594",
+      "size": 964,
+      "source": "src/game/func_080C4594.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C4958",
+      "addr": "0x080C4958",
+      "size": 580,
+      "source": "src/game/func_080C4958.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C4B9C",
+      "addr": "0x080C4B9C",
+      "size": 464,
+      "source": "src/game/func_080C4B9C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C4E20",
+      "addr": "0x080C4E20",
+      "size": 674,
+      "source": "src/game/func_080C4E20.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C50C4",
+      "addr": "0x080C50C4",
+      "size": 244,
+      "source": "src/game/func_080C50C4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C51B8",
+      "addr": "0x080C51B8",
+      "size": 286,
+      "source": "src/game/func_080C51B8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      }
+    },
+    {
+      "name": "func_080C5694",
+      "addr": "0x080C5694",
+      "size": 80,
+      "source": "src/game/func_080C5694.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_080C8118",
+      "addr": "0x080C8118",
+      "size": 324,
+      "source": "src/game/func_080C8118.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gSeed": {
+          "addr": "0x03006C50"
+        },
+        "gEnt": {
+          "addr": "0x02029970"
+        }
+      },
+      "callees": {
+        "func_08116C38": "0x08116C38"
+      }
+    },
+    {
+      "name": "func_080C84D8",
+      "addr": "0x080C84D8",
+      "size": 144,
+      "source": "src/game/func_080C84D8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRand": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08116C38": "0x08116C38"
+      }
+    },
+    {
+      "name": "func_080CA280",
+      "addr": "0x080CA280",
+      "size": 372,
+      "source": "src/game/func_080CA280.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTblA": {
+          "addr": "0x08A4877C"
+        },
+        "gTblB": {
+          "addr": "0x08A4870C"
+        }
+      },
+      "callees": {
+        "func_080CA4B0": "0x080CA4B0",
+        "func_080CA544": "0x080CA544",
+        "func_080CBF84": "0x080CBF84",
+        "func_080CC0C0": "0x080CC0C0",
+        "func_080CC3C8": "0x080CC3C8",
+        "func_080CC42C": "0x080CC42C",
+        "func_080CC644": "0x080CC644",
+        "func_080F134C": "0x080F134C",
+        "func_080F13DC": "0x080F13DC",
+        "func_080F16C0": "0x080F16C0"
+      }
+    },
+    {
+      "name": "func_080DF2A0",
+      "addr": "0x080DF2A0",
+      "size": 188,
+      "source": "src/game/func_080DF2A0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCurTask": {
+          "addr": "0x03003B40"
+        },
+        "gUnk_08A4A314": {
+          "addr": "0x08A4A314"
+        }
+      },
+      "callees": {
+        "func_080DF35C": "0x080DF35C",
+        "func_080E03E0": "0x080E03E0",
+        "func_0810D894": "0x0810D894",
+        "_call_via_r1": "0x08116A20"
+      }
+    },
+    {
+      "name": "func_080E012C",
+      "addr": "0x080E012C",
+      "size": 94,
+      "source": "src/game/func_080E012C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_080E09C8",
+      "addr": "0x080E09C8",
+      "size": 256,
+      "source": "src/game/func_080E09C8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_080E012C": "0x080E012C",
+        "func_080E087C": "0x080E087C",
+        "func_080E0B20": "0x080E0B20",
+        "func_080F13DC": "0x080F13DC",
+        "func_080F16C0": "0x080F16C0"
+      }
+    },
+    {
+      "name": "func_080E1144",
+      "addr": "0x080E1144",
+      "size": 64,
+      "source": "src/game/func_080E1144.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnknown_08A4A3C8": {
+          "addr": "0x08A4A3C8"
+        }
+      },
+      "callees": {
+        "func_080E0D08": "0x080E0D08"
+      }
+    },
+    {
+      "name": "func_080E59D0",
+      "addr": "0x080E59D0",
+      "size": 432,
+      "source": "src/game/func_080E59D0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTblA": {
+          "addr": "0x08A4C3D8"
+        },
+        "gTblC": {
+          "addr": "0x08A4C550"
+        },
+        "gCfg": {
+          "addr": "0x08A4C5D8"
+        }
+      },
+      "callees": {
+        "func_080E5B80": "0x080E5B80",
+        "func_080E5C78": "0x080E5C78",
+        "func_080E5CE4": "0x080E5CE4",
+        "func_080E5D74": "0x080E5D74",
+        "func_080E5F48": "0x080E5F48",
+        "func_080E6144": "0x080E6144",
+        "func_080F134C": "0x080F134C",
+        "func_080F13DC": "0x080F13DC",
+        "func_080F16C0": "0x080F16C0"
+      }
+    },
+    {
+      "name": "func_080E6CF8",
+      "addr": "0x080E6CF8",
+      "size": 160,
+      "source": "src/game/func_080E6CF8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_080EDF48",
+      "addr": "0x080EDF48",
+      "size": 232,
+      "source": "src/game/func_080EDF48.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCurTask": {
+          "addr": "0x03003B40"
+        },
+        "gUnk_08A4E048": {
+          "addr": "0x08A4E048"
+        },
+        "gUnk_03003BF0": {
+          "addr": "0x03003BF0"
+        },
+        "gUnk_03002C58": {
+          "addr": "0x03002C58"
+        },
+        "gUnk_03003C00": {
+          "addr": "0x03003C00"
+        }
+      },
+      "callees": {
+        "func_080C996C": "0x080C996C",
+        "func_080DFD68": "0x080DFD68",
+        "func_080EE2D4": "0x080EE2D4",
+        "func_080EE3F0": "0x080EE3F0",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_080EE5B0",
+      "addr": "0x080EE5B0",
+      "size": 72,
+      "source": "src/game/func_080EE5B0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_080EE1FC": "0x080EE1FC",
+        "func_080F13DC": "0x080F13DC",
+        "func_080F16C0": "0x080F16C0"
+      }
+    },
+    {
+      "name": "func_080EE5F8",
+      "addr": "0x080EE5F8",
+      "size": 92,
+      "source": "src/game/func_080EE5F8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_08A4E048": {
+          "addr": "0x08A4E048"
+        },
+        "gUnk_03003D10": {
+          "addr": "0x03003D10"
+        },
+        "gUnk_03002BA0": {
+          "addr": "0x03002BA0"
+        }
+      },
+      "callees": {
+        "func_080EE2D4": "0x080EE2D4"
+      }
+    },
+    {
+      "name": "func_080EF29C",
+      "addr": "0x080EF29C",
+      "size": 168,
+      "source": "src/game/func_080EF29C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTileRuns": {
+          "addr": "0x08A4E400"
+        }
+      }
+    },
+    {
+      "name": "func_080F0D78",
+      "addr": "0x080F0D78",
+      "size": 112,
+      "source": "src/game/func_080F0D78.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gStageLimits": {
+          "addr": "0x08A4E515"
+        },
+        "gGameState": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_080F13DC": "0x080F13DC"
+      }
+    },
+    {
+      "name": "func_080F12CC",
+      "addr": "0x080F12CC",
+      "size": 64,
+      "source": "src/game/func_080F12CC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_08A4E4C8": {
+          "addr": "0x08A4E4C8"
+        }
+      },
+      "callees": {
+        "func_080F0ED4": "0x080F0ED4"
+      }
+    },
+    {
+      "name": "func_080F130C",
+      "addr": "0x080F130C",
+      "size": 64,
+      "source": "src/game/func_080F130C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_08A4E480": {
+          "addr": "0x08A4E480"
+        }
+      },
+      "callees": {
+        "func_080F0DE8": "0x080F0DE8"
+      }
+    },
+    {
+      "name": "func_080F3BD0",
+      "addr": "0x080F3BD0",
+      "size": 268,
+      "source": "src/game/func_080F3BD0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gKeys": {
+          "addr": "0x03003F6C"
+        },
+        "gCur": {
+          "addr": "0x03003B40"
+        },
+        "gB": {
+          "addr": "0x02028C80"
+        }
+      },
+      "callees": {
+        "func_0800101C": "0x0800101C",
+        "func_08001038": "0x08001038",
+        "func_08001048": "0x08001048",
+        "func_0800105C": "0x0800105C",
+        "func_08114D70": "0x08114D70"
+      }
+    },
+    {
+      "name": "func_080F3D64",
+      "addr": "0x080F3D64",
+      "size": 106,
+      "source": "src/game/func_080F3D64.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_080F4080",
+      "addr": "0x080F4080",
+      "size": 166,
+      "source": "src/game/func_080F4080.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_080F4128": "0x080F4128",
+        "func_0810D758": "0x0810D758"
+      }
+    },
+    {
+      "name": "func_080F5C60",
+      "addr": "0x080F5C60",
+      "size": 164,
+      "source": "src/game/func_080F5C60.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gG": {
+          "addr": "0x02029F30"
+        },
+        "gKeys": {
+          "addr": "0x03003128"
+        },
+        "gTab": {
+          "addr": "0x08A641C9"
+        }
+      },
+      "callees": {
+        "func_0810ADB8": "0x0810ADB8",
+        "func_081184A8": "0x081184A8"
+      }
+    },
+    {
+      "name": "func_080F5EE4",
+      "addr": "0x080F5EE4",
+      "size": 346,
+      "source": "src/game/func_080F5EE4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gG": {
+          "addr": "0x02029F30"
+        },
+        "gTab": {
+          "addr": "0x02029FC8"
+        },
+        "gKeys": {
+          "addr": "0x03003128"
+        },
+        "gKeys2": {
+          "addr": "0x03003F6C"
+        }
+      },
+      "callees": {
+        "func_08001A8C": "0x08001A8C",
+        "func_08002100": "0x08002100",
+        "func_08002D34": "0x08002D34",
+        "func_08002DD8": "0x08002DD8",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_080F643C",
+      "addr": "0x080F643C",
+      "size": 312,
+      "source": "src/game/func_080F643C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_0810FD70": "0x0810FD70",
+        "func_08110CA0": "0x08110CA0",
+        "func_081184A8": "0x081184A8"
+      }
+    },
+    {
+      "name": "func_080F6FD8",
+      "addr": "0x080F6FD8",
+      "size": 184,
+      "source": "src/game/func_080F6FD8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCurTask": {
+          "addr": "0x03003B40"
+        },
+        "gUnk_03003C00": {
+          "addr": "0x03003C00"
+        }
+      },
+      "callees": {
+        "func_080F5094": "0x080F5094",
+        "func_080F7090": "0x080F7090",
+        "func_080F7118": "0x080F7118",
+        "func_080F722C": "0x080F722C",
+        "func_080F7508": "0x080F7508",
+        "func_0810AEEC": "0x0810AEEC"
+      }
+    },
+    {
+      "name": "func_080F88F0",
+      "addr": "0x080F88F0",
+      "size": 712,
+      "source": "src/game/func_080F88F0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gBgCnt": {
+          "addr": "0x03003120"
+        },
+        "gA": {
+          "addr": "0x03006610"
+        },
+        "gB": {
+          "addr": "0x030030F0"
+        },
+        "gC": {
+          "addr": "0x03002C58"
+        },
+        "gD": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "func_080C996C": "0x080C996C",
+        "func_080E002C": "0x080E002C",
+        "func_080F39FC": "0x080F39FC",
+        "func_080F3D64": "0x080F3D64",
+        "func_080F8664": "0x080F8664",
+        "func_080F8800": "0x080F8800",
+        "func_080F8DD4": "0x080F8DD4",
+        "func_080F8EF0": "0x080F8EF0",
+        "func_080F8FE8": "0x080F8FE8",
+        "func_080FA344": "0x080FA344",
+        "func_0810ADB8": "0x0810ADB8",
+        "func_0810DBF8": "0x0810DBF8",
+        "func_081145C0": "0x081145C0",
+        "func_08115A84": "0x08115A84"
+      }
+    },
+    {
+      "name": "func_080F8BB8",
+      "addr": "0x080F8BB8",
+      "size": 538,
+      "source": "src/game/func_080F8BB8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gBgCnt": {
+          "addr": "0x03003120"
+        },
+        "gWinFlag": {
+          "addr": "0x03006610"
+        },
+        "gWin": {
+          "addr": "0x030030F0"
+        },
+        "gScr": {
+          "addr": "0x03002C58"
+        },
+        "gCfg": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "func_080C996C": "0x080C996C",
+        "func_080E002C": "0x080E002C",
+        "func_080F8664": "0x080F8664",
+        "func_080F8800": "0x080F8800",
+        "func_080F8EF0": "0x080F8EF0",
+        "func_0810ADB8": "0x0810ADB8",
+        "func_081145C0": "0x081145C0",
+        "func_08115A84": "0x08115A84"
+      }
+    },
+    {
+      "name": "func_080FA40C",
+      "addr": "0x080FA40C",
+      "size": 248,
+      "source": "src/game/func_080FA40C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTblA": {
+          "addr": "0x08A64C18"
+        },
+        "gTblB": {
+          "addr": "0x08A64BF8"
+        }
+      },
+      "callees": {
+        "func_080E002C": "0x080E002C",
+        "func_0810D758": "0x0810D758",
+        "bios_cpu_set": "0x08115A88"
+      }
+    },
+    {
+      "name": "func_080FA8EC",
+      "addr": "0x080FA8EC",
+      "size": 868,
+      "source": "src/game/func_080FA8EC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gIdx": {
+          "addr": "0x08A64A58"
+        },
+        "gPairC18": {
+          "addr": "0x08A64C18"
+        },
+        "gPairC58": {
+          "addr": "0x08A64C58"
+        },
+        "gPairBF8": {
+          "addr": "0x08A64BF8"
+        },
+        "gPairC38": {
+          "addr": "0x08A64C38"
+        },
+        "gT16B28": {
+          "addr": "0x08A64B28"
+        },
+        "gT16A60": {
+          "addr": "0x08A64A60"
+        },
+        "gE8": {
+          "addr": "0x08A64AE0"
+        },
+        "gBF0": {
+          "addr": "0x08A64BF0"
+        },
+        "gBE8": {
+          "addr": "0x08A64BE8"
+        },
+        "gBA8": {
+          "addr": "0x08A64BA8"
+        },
+        "gB20": {
+          "addr": "0x08A64B20"
+        },
+        "gPal": {
+          "addr": "0x08D6FE2C"
+        },
+        "gFlags": {
+          "addr": "0x03002BA0"
+        },
+        "gPalBuf": {
+          "addr": "0x03003D10"
+        },
+        "gX": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_080C89CC": "0x080C89CC",
+        "func_080C9110": "0x080C9110",
+        "func_080DFE48": "0x080DFE48",
+        "func_08114668": "0x08114668"
+      }
+    },
+    {
+      "name": "func_080FAC50",
+      "addr": "0x080FAC50",
+      "size": 212,
+      "source": "src/game/func_080FAC50.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCfg": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "func_080FAD24": "0x080FAD24",
+        "func_0810D758": "0x0810D758"
+      }
+    },
+    {
+      "name": "func_080FAF18",
+      "addr": "0x080FAF18",
+      "size": 124,
+      "source": "src/game/func_080FAF18.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_080FAD24": "0x080FAD24"
+      }
+    },
+    {
+      "name": "func_080FB070",
+      "addr": "0x080FB070",
+      "size": 188,
+      "source": "src/game/func_080FB070.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gPoseTable": {
+          "addr": "0x08A64D78"
+        }
+      },
+      "callees": {
+        "func_0810FD70": "0x0810FD70",
+        "func_08110CA0": "0x08110CA0"
+      }
+    },
+    {
+      "name": "func_080FB12C",
+      "addr": "0x080FB12C",
+      "size": 180,
+      "source": "src/game/func_080FB12C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCfg": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "func_080FB1E0": "0x080FB1E0",
+        "func_0810D758": "0x0810D758"
+      }
+    },
+    {
+      "name": "func_080FB898",
+      "addr": "0x080FB898",
+      "size": 104,
+      "source": "src/game/func_080FB898.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_080FB6C4": "0x080FB6C4",
+        "func_080FBE30": "0x080FBE30"
+      }
+    },
+    {
+      "name": "func_080FED08",
+      "addr": "0x080FED08",
+      "size": 140,
+      "source": "src/game/func_080FED08.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gGame": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "func_080A81B4": "0x080A81B4",
+        "func_080FE718": "0x080FE718"
+      }
+    },
+    {
+      "name": "func_08107DD0",
+      "addr": "0x08107DD0",
+      "size": 172,
+      "source": "src/game/func_08107DD0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gBufferA": {
+          "addr": "0x03003D10"
+        },
+        "gBufferB": {
+          "addr": "0x03002ED0"
+        },
+        "gFlags": {
+          "addr": "0x03002BA0"
+        },
+        "gScroll": {
+          "addr": "0x03002C58"
+        },
+        "gScreen": {
+          "addr": "0x03003B40"
+        },
+        "gFrameNext": {
+          "addr": "0x03003F74"
+        },
+        "gFrame": {
+          "addr": "0x03003D00"
+        },
+        "gPending": {
+          "addr": "0x03006C20"
+        },
+        "gModeCopy": {
+          "addr": "0x030065E8"
+        },
+        "gMode": {
+          "addr": "0x03003F10"
+        }
+      },
+      "callees": {
+        "func_080F28B0": "0x080F28B0",
+        "func_0810D894": "0x0810D894",
+        "func_0810DBF8": "0x0810DBF8",
+        "bios_cpu_set": "0x08115A88"
+      }
+    },
+    {
+      "name": "func_08108D9C",
+      "addr": "0x08108D9C",
+      "size": 372,
+      "source": "src/game/func_08108D9C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        },
+        "gSinTable": {
+          "addr": "0x08D26750"
+        },
+        "gTimerTable": {
+          "addr": "0x08A6740C"
+        }
+      },
+      "callees": {
+        "func_08108F10": "0x08108F10",
+        "func_08116A58": "0x08116A58",
+        "func_08116AF0": "0x08116AF0"
+      }
+    },
+    {
+      "name": "func_08108FB0",
+      "addr": "0x08108FB0",
+      "size": 376,
+      "source": "src/game/func_08108FB0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gSin": {
+          "addr": "0x08D26750"
+        },
+        "gTab": {
+          "addr": "0x08A6741C"
+        },
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08109128": "0x08109128",
+        "func_08116A58": "0x08116A58",
+        "func_08116AF0": "0x08116AF0"
+      }
+    },
+    {
+      "name": "func_0810A074",
+      "addr": "0x0810A074",
+      "size": 3100,
+      "source": "src/m4a/func_0810A074.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_0810AC90": "0x0810AC90",
+        "func_0810B10C": "0x0810B10C",
+        "func_0810B120": "0x0810B120",
+        "func_0810B610": "0x0810B610",
+        "func_0810B6D8": "0x0810B6D8"
+      }
+    },
+    {
+      "name": "thumb_start",
+      "addr": "0x0810D65C",
+      "size": 18,
+      "source": "src/init/thumb_start.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "sub_0810C228": "0x0810C228",
+        "early_init_wrapper": "0x0800152C",
+        "sub_0810C90C": "0x0810C90C"
+      }
+    },
+    {
+      "name": "func_0810DB04",
+      "addr": "0x0810DB04",
+      "size": 204,
+      "source": "src/game/func_0810DB04.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_08114A8C",
+      "addr": "0x08114A8C",
+      "size": 136,
+      "source": "src/game/func_08114A8C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_081159E8",
+      "addr": "0x081159E8",
+      "size": 86,
+      "source": "src/game/func_081159E8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_081157C4": "0x081157C4"
+      }
+    },
+    {
+      "name": "func_08115A40",
+      "addr": "0x08115A40",
+      "size": 62,
+      "source": "src/game/func_08115A40.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "callees": {
+        "func_08115874": "0x08115874",
+        "func_081159E8": "0x081159E8"
+      }
+    },
+    {
+      "name": "func_08115AA0",
+      "addr": "0x08115AA0",
+      "size": 24,
+      "source": "src/syscall/func_08115AA0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ]
+    },
+    {
+      "name": "func_08115AD4",
+      "addr": "0x08115AD4",
+      "size": 1004,
+      "source": "src/libm/func_08115AD4.c",
+      "flags": [
+        "-O2"
+      ],
+      "callees": {
+        "__extendsfdf2": "0x081183B4",
+        "__eqsf2": "0x08118100",
+        "__ltsf2": "0x08118220",
+        "__negdf2": "0x08117A00",
+        "__muldf3": "0x081171EC",
+        "__truncdfsf2": "0x08117A50",
+        "__ltdf2": "0x08117878",
+        "__nedf2": "0x08117794",
+        "func_08115EC0": "0x08115EC0",
+        "func_08116770": "0x08116770",
+        "func_08116784": "0x08116784",
+        "func_081168F0": "0x081168F0",
+        "func_08116908": "0x08116908",
+        "func_0811849C": "0x0811849C"
+      }
+    },
+    {
+      "name": "func_08116784",
+      "addr": "0x08116784",
+      "size": 352,
+      "source": "src/libm/func_08116784.c",
+      "flags": [
+        "-O2"
+      ],
+      "symbols": {
+        "TWO52": {
+          "addr": "0x08D2B9C0"
+        }
+      },
+      "callees": {
+        "__adddf3": "0x08117184",
+        "__subdf3": "0x081171B4"
+      }
+    },
+    {
+      "name": "func_080FB33C",
+      "addr": "0x080FB33C",
+      "size": 216,
+      "source": "src/game/func_080FB33C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_02029F30": {
+          "addr": "0x02029F30"
+        }
+      },
+      "callees": {
+        "func_0810D758": "0x0810D758",
+        "CpuSet": "0x08115A88",
+        "func_080FB414": "0x080FB414"
+      }
+    },
+    {
+      "name": "func_08115888",
+      "addr": "0x08115888",
+      "size": 352,
+      "source": "src/game/func_08115888.c",
+      "flags": [
+        "-O1",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gEepromConfig": {
+          "addr": "0x03006FE4"
+        }
+      },
+      "callees": {
+        "func_08115744": "0x08115744"
+      }
+    },
+    {
+      "name": "func_080C16B8",
+      "addr": "0x080C16B8",
+      "size": 112,
+      "source": "src/game/func_080C16B8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_080C15B0",
+      "addr": "0x080C15B0",
+      "size": 264,
+      "source": "src/game/func_080C15B0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_08064B04",
+      "addr": "0x08064B04",
+      "size": 250,
+      "source": "src/game/func_08064B04.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_080653D8": "0x080653D8",
+        "func_08065F70": "0x08065F70",
+        "func_08066034": "0x08066034",
+        "func_080660B8": "0x080660B8"
+      }
+    },
+    {
+      "name": "func_08005ADC",
+      "addr": "0x08005ADC",
+      "size": 340,
+      "source": "src/game/func_08005ADC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gHitList": {
+          "addr": "0x02027FA0"
+        },
+        "gObjList": {
+          "addr": "0x02027FF0"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_0806A2C0",
+      "addr": "0x0806A2C0",
+      "size": 456,
+      "source": "src/game/func_0806A2C0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gSndTab": {
+          "addr": "0x08D2BAE4"
+        },
+        "gSeDef": {
+          "addr": "0x08A69068"
+        },
+        "gGame": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_08069CD8": "0x08069CD8",
+        "func_08069EDC": "0x08069EDC",
+        "func_0806A03C": "0x0806A03C",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_080E7324",
+      "addr": "0x080E7324",
+      "size": 472,
+      "source": "src/game/func_080E7324.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTbl1": {
+          "addr": "0x08A4CA78"
+        },
+        "gTbl2": {
+          "addr": "0x08A4CA70"
+        },
+        "gTbl3": {
+          "addr": "0x08A4CA98"
+        },
+        "gTbl4": {
+          "addr": "0x08A4CA90"
+        },
+        "gDispFlags": {
+          "addr": "0x03002BA0"
+        },
+        "gPalBuf": {
+          "addr": "0x03003D10"
+        }
+      },
+      "callees": {
+        "func_080C89CC": "0x080C89CC",
+        "func_080DFE48": "0x080DFE48",
+        "func_080E023C": "0x080E023C",
+        "func_080E028C": "0x080E028C",
+        "func_08114668": "0x08114668",
+        "func_08115A88": "0x08115A88"
+      }
+    },
+    {
+      "name": "func_08062438",
+      "addr": "0x08062438",
+      "size": 474,
+      "source": "src/game/func_08062438.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08005A58": "0x08005A58",
+        "func_08061F80": "0x08061F80",
+        "func_08062614": "0x08062614",
+        "func_08062C90": "0x08062C90",
+        "func_08062DCC": "0x08062DCC",
+        "func_08062F6C": "0x08062F6C",
+        "func_08064724": "0x08064724"
+      }
+    },
+    {
+      "name": "func_080D5A9C",
+      "addr": "0x080D5A9C",
+      "size": 540,
+      "source": "src/game/func_080D5A9C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCurTask": {
+          "addr": "0x03003B40"
+        },
+        "gDisp": {
+          "addr": "0x030030E0"
+        },
+        "gDisp2": {
+          "addr": "0x03003100"
+        },
+        "gUnk_03002C58": {
+          "addr": "0x03002C58"
+        },
+        "gCamOff": {
+          "addr": "0x02024780"
+        },
+        "gGame": {
+          "addr": "0x02028110"
+        },
+        "gBgScroll": {
+          "addr": "0x020205A0"
+        }
+      },
+      "callees": {
+        "func_080C996C": "0x080C996C",
+        "func_080C9A88": "0x080C9A88",
+        "func_080C9F24": "0x080C9F24",
+        "func_080C9F68": "0x080C9F68",
+        "func_080D5DE4": "0x080D5DE4"
+      }
+    },
+    {
+      "name": "func_0807225C",
+      "addr": "0x0807225C",
+      "size": 328,
+      "source": "src/game/func_0807225C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        },
+        "gSndTab": {
+          "addr": "0x08D2BAE4"
+        },
+        "gSeDef": {
+          "addr": "0x08A69068"
+        },
+        "gGame": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_08003B90": "0x08003B90",
+        "func_08003CB4": "0x08003CB4",
+        "func_0805ED00": "0x0805ED00",
+        "func_080723A4": "0x080723A4",
+        "func_08072B14": "0x08072B14",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_0807B6C8",
+      "addr": "0x0807B6C8",
+      "size": 758,
+      "source": "src/game/func_0807B6C8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        },
+        "gTab": {
+          "addr": "0x08A442B4"
+        },
+        "gB": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_0807BBBC": "0x0807BBBC",
+        "func_0807BD40": "0x0807BD40",
+        "func_0807BE8C": "0x0807BE8C",
+        "func_0807BFDC": "0x0807BFDC",
+        "func_0807C0D4": "0x0807C0D4",
+        "func_0807C34C": "0x0807C34C",
+        "func_0807C5E4": "0x0807C5E4",
+        "func_0807C960": "0x0807C960",
+        "func_0807CAAC": "0x0807CAAC",
+        "func_080A7418": "0x080A7418"
+      }
+    },
+    {
+      "name": "func_0808059C",
+      "addr": "0x0808059C",
+      "size": 884,
+      "source": "src/game/func_0808059C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gSndTab": {
+          "addr": "0x08D2BAE4"
+        },
+        "gSeDef": {
+          "addr": "0x08A69068"
+        },
+        "gGame": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_0800CFDC": "0x0800CFDC",
+        "func_0807FE78": "0x0807FE78",
+        "func_08080910": "0x08080910",
+        "func_08080D64": "0x08080D64",
+        "func_08080FF0": "0x08080FF0",
+        "func_080812A4": "0x080812A4",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_08087578",
+      "addr": "0x08087578",
+      "size": 584,
+      "source": "src/game/func_08087578.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_080878E8": "0x080878E8",
+        "func_08087A94": "0x08087A94",
+        "func_08087E5C": "0x08087E5C",
+        "func_08089658": "0x08089658",
+        "func_080896B4": "0x080896B4"
+      }
+    },
+    {
+      "name": "func_080EEFE8",
+      "addr": "0x080EEFE8",
+      "size": 316,
+      "source": "src/game/func_080EEFE8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gBgEntries": {
+          "addr": "0x08A4E33C"
+        },
+        "gDefaultGfxId": {
+          "addr": "0x08A4E338"
+        },
+        "gGfxTable": {
+          "addr": "0x0882323C"
+        },
+        "gBgCnt": {
+          "addr": "0x03003120"
+        }
+      },
+      "callees": {
+        "func_08115A88": "0x08115A88"
+      }
+    },
+    {
+      "name": "func_0811528C",
+      "addr": "0x0811528C",
+      "size": 288,
+      "source": "src/game/func_0811528C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_08D273E0": {
+          "addr": "0x08D273E0"
+        },
+        "gUnk_08D271E0": {
+          "addr": "0x08D271E0"
+        },
+        "gUnk_08D2B3E0": {
+          "addr": "0x08D2B3E0"
+        },
+        "gUnk_03003F6C": {
+          "addr": "0x03003F6C"
+        },
+        "gUnk_03002BA0": {
+          "addr": "0x03002BA0"
+        }
+      },
+      "callees": {
+        "func_0810D2F8": "0x0810D2F8",
+        "func_08115434": "0x08115434",
+        "func_08115ACC": "0x08115ACC"
+      }
+    },
+    {
+      "name": "func_080C7D44",
+      "addr": "0x080C7D44",
+      "size": 418,
+      "source": "src/game/func_080C7D44.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "__modsi3": "0x08116C38"
+      }
+    },
+    {
+      "name": "func_080C89CC",
+      "addr": "0x080C89CC",
+      "size": 314,
+      "source": "src/game/func_080C89CC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {},
+      "callees": {
+        "func_0810D758": "0x0810D758",
+        "func_080C8BDC": "0x080C8BDC",
+        "func_080C90DC": "0x080C90DC",
+        "__divsi3": "0x08116A58",
+        "func_08115A88": "0x08115A88"
+      }
+    },
+    {
+      "name": "func_080EEDB4",
+      "addr": "0x080EEDB4",
+      "size": 564,
+      "source": "src/game/func_080EEDB4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gBgEntries": {
+          "addr": "0x08A4E33C"
+        },
+        "gDefaultGfxId": {
+          "addr": "0x08A4E338"
+        },
+        "gBgCnt": {
+          "addr": "0x03003120"
+        },
+        "gGfxTable": {
+          "addr": "0x0882323C"
+        },
+        "gPalBuf": {
+          "addr": "0x03003D10"
+        },
+        "gBgScroll": {
+          "addr": "0x03003BF0"
+        }
+      },
+      "callees": {
+        "func_080EF230": "0x080EF230",
+        "func_08115A98": "0x08115A98",
+        "func_08115A88": "0x08115A88",
+        "func_08114668": "0x08114668"
+      }
+    },
+    {
+      "name": "func_080FF078",
+      "addr": "0x080FF078",
+      "size": 616,
+      "source": "src/game/func_080FF078.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gDispCnt": {
+          "addr": "0x03003C00"
+        },
+        "gBgOfs": {
+          "addr": "0x03003BF0"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_0810D024",
+      "addr": "0x0810D024",
+      "size": 540,
+      "source": "src/game/func_0810D024.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gIntrCheck": {
+          "addr": "0x03007FF8"
+        },
+        "gVBlankFlag": {
+          "addr": "0x03006C4C"
+        },
+        "gIrqFlags": {
+          "addr": "0x03003BE0"
+        },
+        "gHdmaSrc": {
+          "addr": "0x02000000"
+        },
+        "gHdmaDst": {
+          "addr": "0x02000514"
+        },
+        "gHdmaSize": {
+          "addr": "0x02000518"
+        },
+        "gVCountTarget": {
+          "addr": "0x03003C34"
+        },
+        "gDispFlags": {
+          "addr": "0x03002BA0"
+        },
+        "gUnk_03003100": {
+          "addr": "0x03003100"
+        },
+        "gVBlankCount": {
+          "addr": "0x030030D4"
+        }
+      },
+      "callees": {
+        "func_0810A6D8": "0x0810A6D8",
+        "func_08115AA0": "0x08115AA0"
+      }
+    },
+    {
+      "name": "func_08104BB4",
+      "addr": "0x08104BB4",
+      "size": 512,
+      "source": "src/game/func_08104BB4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTbl": {
+          "addr": "0x08A671D8"
+        },
+        "gSlotMaskLo": {
+          "addr": "0x02028B50"
+        },
+        "gSlotMaskHi": {
+          "addr": "0x02028140"
+        },
+        "gEnts": {
+          "addr": "0x02028150"
+        },
+        "gRng": {
+          "addr": "0x03006C50"
+        },
+        "gInitTbl": {
+          "addr": "0x08A43FAC"
+        }
+      },
+      "callees": {
+        "__modsi3": "0x08116C38",
+        "_call_via_r1": "0x08116A20"
+      }
+    },
+    {
+      "name": "func_080BB304",
+      "addr": "0x080BB304",
+      "size": 796,
+      "source": "src/game/func_080BB304.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gEntities": {
+          "addr": "0x02029970"
+        },
+        "gThresholds": {
+          "addr": "0x08D39334"
+        },
+        "gData_0876214C": {
+          "addr": "0x0876214C"
+        },
+        "gData_08762748": {
+          "addr": "0x08762748"
+        },
+        "gData_08762EC4": {
+          "addr": "0x08762EC4"
+        },
+        "gData_087633C0": {
+          "addr": "0x087633C0"
+        },
+        "gData_0876397C": {
+          "addr": "0x0876397C"
+        },
+        "gData_08763DF8": {
+          "addr": "0x08763DF8"
+        },
+        "gData_087642F4": {
+          "addr": "0x087642F4"
+        },
+        "gData_087646B0": {
+          "addr": "0x087646B0"
+        },
+        "gData_087648AC": {
+          "addr": "0x087648AC"
+        },
+        "gData_08764AA8": {
+          "addr": "0x08764AA8"
+        },
+        "gMapBuf": {
+          "addr": "0x02029E18"
+        },
+        "gUnk_02029E20": {
+          "addr": "0x02029E20"
+        },
+        "gBgCnt": {
+          "addr": "0x03003120"
+        },
+        "gUnk_030030D0": {
+          "addr": "0x030030D0"
+        },
+        "gSinTable": {
+          "addr": "0x08D26750"
+        },
+        "gBg2Affine": {
+          "addr": "0x03002C90"
+        }
+      },
+      "callees": {
+        "func_080C579C": "0x080C579C",
+        "func_080BF6C0": "0x080BF6C0",
+        "func_080BF9B4": "0x080BF9B4",
+        "func_080BFCAC": "0x080BFCAC",
+        "func_080BFEFC": "0x080BFEFC",
+        "func_080C0178": "0x080C0178",
+        "func_080C0350": "0x080C0350",
+        "func_080C0520": "0x080C0520",
+        "func_080BE7FC": "0x080BE7FC",
+        "func_08115A88": "0x08115A88",
+        "func_0810DCA8": "0x0810DCA8"
+      }
+    },
+    {
+      "name": "func_080BBB9C",
+      "addr": "0x080BBB9C",
+      "size": 796,
+      "source": "src/game/func_080BBB9C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gEntities": {
+          "addr": "0x02029970"
+        },
+        "gThresholds": {
+          "addr": "0x08D392DC"
+        },
+        "gData_0876214C": {
+          "addr": "0x0876214C"
+        },
+        "gData_08762748": {
+          "addr": "0x08762748"
+        },
+        "gData_08762EC4": {
+          "addr": "0x08762EC4"
+        },
+        "gData_087633C0": {
+          "addr": "0x087633C0"
+        },
+        "gData_0876397C": {
+          "addr": "0x0876397C"
+        },
+        "gData_08763DF8": {
+          "addr": "0x08763DF8"
+        },
+        "gData_087642F4": {
+          "addr": "0x087642F4"
+        },
+        "gData_087646B0": {
+          "addr": "0x087646B0"
+        },
+        "gData_087648AC": {
+          "addr": "0x087648AC"
+        },
+        "gData_08764AA8": {
+          "addr": "0x08764AA8"
+        },
+        "gMapBuf": {
+          "addr": "0x02029E18"
+        },
+        "gUnk_02029E20": {
+          "addr": "0x02029E20"
+        },
+        "gBgCnt": {
+          "addr": "0x03003120"
+        },
+        "gUnk_030030D0": {
+          "addr": "0x030030D0"
+        },
+        "gSinTable": {
+          "addr": "0x08D26750"
+        },
+        "gBg2Affine": {
+          "addr": "0x03002C90"
+        }
+      },
+      "callees": {
+        "func_080C579C": "0x080C579C",
+        "func_080BF6C0": "0x080BF6C0",
+        "func_080BF9B4": "0x080BF9B4",
+        "func_080BFCAC": "0x080BFCAC",
+        "func_080BFEFC": "0x080BFEFC",
+        "func_080C0178": "0x080C0178",
+        "func_080C0350": "0x080C0350",
+        "func_080C0520": "0x080C0520",
+        "func_080BE7FC": "0x080BE7FC",
+        "func_08115A88": "0x08115A88",
+        "func_0810DCA8": "0x0810DCA8"
+      }
+    },
+    {
+      "name": "func_0807A9B8",
+      "addr": "0x0807A9B8",
+      "size": 988,
+      "source": "src/game/func_0807A9B8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTbl_08A45D52": {
+          "addr": "0x08A45D52"
+        },
+        "gTbl_08A384D0": {
+          "addr": "0x08A384D0"
+        },
+        "gSinTable": {
+          "addr": "0x08D26750"
+        },
+        "gSndTab": {
+          "addr": "0x08D2BAE4"
+        },
+        "gSeDef": {
+          "addr": "0x08A69068"
+        },
+        "gGame": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_08004040": "0x08004040",
+        "func_08003B90": "0x08003B90",
+        "func_08115A80": "0x08115A80",
+        "func_0807AED4": "0x0807AED4",
+        "func_0800768C": "0x0800768C",
+        "func_0810ADB8": "0x0810ADB8",
+        "func_0800CF78": "0x0800CF78"
+      }
+    },
+    {
+      "name": "func_08005184",
+      "addr": "0x08005184",
+      "size": 788,
+      "source": "src/game/func_08005184.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gCountA": {
+          "addr": "0x02027DF0"
+        },
+        "gListB": {
+          "addr": "0x02027E00"
+        },
+        "gCountB": {
+          "addr": "0x02027F00"
+        },
+        "gListA": {
+          "addr": "0x02027F10"
+        }
+      },
+      "callees": {
+        "func_08005498": "0x08005498"
+      }
+    },
+    {
+      "name": "func_08011258",
+      "addr": "0x08011258",
+      "size": 548,
+      "source": "src/game/func_08011258.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_03002BA0": {
+          "addr": "0x03002BA0"
+        },
+        "gObjPal": {
+          "addr": "0x03002ED0"
+        }
+      },
+      "callees": {
+        "func_0810FD70": "0x0810FD70",
+        "func_081145C0": "0x081145C0"
+      }
+    },
+    {
+      "name": "func_08114E6C",
+      "addr": "0x08114E6C",
+      "size": 560,
+      "source": "src/game/func_08114E6C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gLink": {
+          "addr": "0x03000870"
+        },
+        "gUnk_0300087C": {
+          "addr": "0x0300087C"
+        },
+        "gUnk_03000880": {
+          "addr": "0x03000880"
+        },
+        "gLinkState": {
+          "addr": "0x03006FE0"
+        },
+        "gHandshakeTable": {
+          "addr": "0x08D271D8"
+        }
+      },
+      "callees": {
+        "func_0811509C": "0x0811509C",
+        "func_08115144": "0x08115144",
+        "func_08115A88": "0x08115A88"
+      }
+    },
+    {
+      "name": "func_080868CC",
+      "addr": "0x080868CC",
+      "size": 592,
+      "source": "src/game/func_080868CC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnk_08A46150": {
+          "addr": "0x08A46150"
+        }
+      },
+      "callees": {
+        "func_080640F4": "0x080640F4"
+      }
+    },
+    {
+      "name": "func_080A79D4",
+      "addr": "0x080A79D4",
+      "size": 342,
+      "source": "src/game/func_080A79D4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gData_02029F00": {
+          "addr": "0x02029F00"
+        }
+      }
+    },
+    {
+      "name": "func_08072630",
+      "addr": "0x08072630",
+      "size": 416,
+      "source": "src/game/func_08072630.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRng": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08003CB4": "0x08003CB4"
+      }
+    },
+    {
+      "name": "func_08000C00",
+      "addr": "0x08000C00",
+      "size": 436,
+      "source": "src/game/func_08000C00.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gHd": {
+          "addr": "0x02028C80"
+        },
+        "gOut": {
+          "addr": "0x03003C20"
+        },
+        "gSlots": {
+          "addr": "0x03002C00"
+        },
+        "gStatus": {
+          "addr": "0x03002CC4"
+        }
+      },
+      "callees": {
+        "_call_via_r1": "0x08116A20",
+        "func_08000A28": "0x08000A28",
+        "func_08000AF8": "0x08000AF8",
+        "func_08001100": "0x08001100"
+      }
+    },
+    {
+      "name": "func_080C3C28",
+      "addr": "0x080C3C28",
+      "size": 2410,
+      "source": "src/game/func_080C3C28.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMapLayers": {
+          "addr": "0x02029E18"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_0809B670",
+      "addr": "0x0809B670",
+      "size": 428,
+      "source": "src/game/func_0809B670.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-fno-rerun-loop-opt"
+      ],
+      "symbols": {
+        "gMapWindow": {
+          "addr": "0x02029E30"
+        },
+        "gTilesA": {
+          "addr": "0x08A3FC2C"
+        },
+        "gTilesB": {
+          "addr": "0x08A3F5D0"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_080A12E0",
+      "addr": "0x080A12E0",
+      "size": 680,
+      "source": "src/game/func_080A12E0.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gVar_020205A0": {
+          "addr": "0x020205A0"
+        },
+        "gTable_08A442B4": {
+          "addr": "0x08A442B4"
+        },
+        "gVar_02028110": {
+          "addr": "0x02028110"
+        },
+        "gRandSeed": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_080A1798": "0x080A1798",
+        "func_080A1588": "0x080A1588",
+        "func_080A1A24": "0x080A1A24",
+        "func_080A1A60": "0x080A1A60"
+      }
+    },
+    {
+      "name": "func_080662A4",
+      "addr": "0x080662A4",
+      "size": 740,
+      "source": "src/game/func_080662A4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRandSeed": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08066588": "0x08066588",
+        "func_08068034": "0x08068034",
+        "func_08066A04": "0x08066A04",
+        "func_0806681C": "0x0806681C",
+        "func_08005A58": "0x08005A58"
+      }
+    },
+    {
+      "name": "func_080E3E2C",
+      "addr": "0x080E3E2C",
+      "size": 960,
+      "source": "src/game/func_080E3E2C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTable_08D4CB5C": {
+          "addr": "0x08D4CB5C"
+        },
+        "gCurrentHeader": {
+          "addr": "0x03003B40"
+        },
+        "gWord_03003D10": {
+          "addr": "0x03003D10"
+        },
+        "gFlags_03002BA0": {
+          "addr": "0x03002BA0"
+        },
+        "gData_02028110": {
+          "addr": "0x02028110"
+        },
+        "gTable_08A4C3C8": {
+          "addr": "0x08A4C3C8"
+        },
+        "gTable_08A4C3BC": {
+          "addr": "0x08A4C3BC"
+        },
+        "gData_08A4C324": {
+          "addr": "0x08A4C324"
+        },
+        "gTable_08A4C330": {
+          "addr": "0x08A4C330"
+        },
+        "gData_08A4C37B": {
+          "addr": "0x08A4C37B"
+        },
+        "gTable_08A4C348": {
+          "addr": "0x08A4C348"
+        },
+        "gData_08A4C378": {
+          "addr": "0x08A4C378"
+        },
+        "gTable_08A4C360": {
+          "addr": "0x08A4C360"
+        }
+      },
+      "callees": {
+        "func_080E0094": "0x080E0094",
+        "func_080E53EC": "0x080E53EC",
+        "func_080F13DC": "0x080F13DC",
+        "func_080E4340": "0x080E4340",
+        "func_080E524C": "0x080E524C",
+        "func_080E51EC": "0x080E51EC",
+        "func_080F16C0": "0x080F16C0",
+        "func_080E012C": "0x080E012C",
+        "func_0810ADB8": "0x0810ADB8",
+        "func_08116A20": "0x08116A20"
+      }
+    },
+    {
+      "name": "func_080E8BEC",
+      "addr": "0x080E8BEC",
+      "size": 1132,
+      "source": "src/game/func_080E8BEC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "g_03003B40": {
+          "addr": "0x03003B40"
+        },
+        "g_03003F6C": {
+          "addr": "0x03003F6C"
+        },
+        "g_03003D10": {
+          "addr": "0x03003D10"
+        },
+        "g_03002BA0": {
+          "addr": "0x03002BA0"
+        },
+        "g_02028110": {
+          "addr": "0x02028110"
+        },
+        "g_08A4D8A0": {
+          "addr": "0x08A4D8A0"
+        },
+        "g_08A4D8B8": {
+          "addr": "0x08A4D8B8"
+        },
+        "g_08A4D7AC": {
+          "addr": "0x08A4D7AC"
+        },
+        "g_08A4D7C0": {
+          "addr": "0x08A4D7C0"
+        },
+        "g_08A4D7F0": {
+          "addr": "0x08A4D7F0"
+        },
+        "g_08A4D856": {
+          "addr": "0x08A4D856"
+        },
+        "g_08A4D850": {
+          "addr": "0x08A4D850"
+        },
+        "g_08D4CB78": {
+          "addr": "0x08D4CB78"
+        }
+      },
+      "callees": {
+        "func_080EA2E4": "0x080EA2E4",
+        "func_08116A20": "0x08116A20",
+        "func_080F16C0": "0x080F16C0",
+        "func_080EA144": "0x080EA144",
+        "func_0810ADB8": "0x0810ADB8",
+        "func_080E9228": "0x080E9228",
+        "func_080F13DC": "0x080F13DC",
+        "func_080E012C": "0x080E012C",
+        "func_080EA0BC": "0x080EA0BC"
+      }
+    },
+    {
+      "name": "func_0805DC6C",
+      "addr": "0x0805DC6C",
+      "size": 1088,
+      "source": "src/game/func_0805DC6C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRom_08A69068": {
+          "addr": "0x08A69068"
+        },
+        "gTable_08D2BAE4": {
+          "addr": "0x08D2BAE4"
+        },
+        "gState_02028110": {
+          "addr": "0x02028110"
+        },
+        "gSeed_03006C50": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_0800E8D8": "0x0800E8D8",
+        "func_0800E984": "0x0800E984",
+        "func_0805BCE0": "0x0805BCE0",
+        "func_08116A20": "0x08116A20",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_080998E8",
+      "addr": "0x080998E8",
+      "size": 1084,
+      "source": "src/game/func_080998E8.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gGlobalData": {
+          "addr": "0x02028110"
+        },
+        "gRNG": {
+          "addr": "0x03006C50"
+        },
+        "gMaskA": {
+          "addr": "0x02028B50"
+        },
+        "gMaskB": {
+          "addr": "0x02028140"
+        },
+        "gSlots": {
+          "addr": "0x02028150"
+        },
+        "gTargetData": {
+          "addr": "0x020205A0"
+        },
+        "gByteData": {
+          "addr": "0x02029F30"
+        },
+        "gTableA": {
+          "addr": "0x08A46958"
+        },
+        "gTableB": {
+          "addr": "0x08A46A88"
+        },
+        "gTableC": {
+          "addr": "0x08A467F8"
+        },
+        "gTableD": {
+          "addr": "0x08A46838"
+        },
+        "gFuncTable": {
+          "addr": "0x08A43FAC"
+        }
+      },
+      "callees": {
+        "func_08116A20": "0x08116A20",
+        "func_0805B38C": "0x0805B38C",
+        "func_080A7844": "0x080A7844",
+        "func_080A7838": "0x080A7838",
+        "func_08026DB4": "0x08026DB4"
+      }
+    },
+    {
+      "name": "func_0811330C",
+      "addr": "0x0811330C",
+      "size": 900,
+      "source": "src/game/func_0811330C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-fno-thread-jumps"
+      ],
+      "symbols": {
+        "gRam02000000": {
+          "addr": "0x02000000"
+        },
+        "gReg02000514": {
+          "addr": "0x02000514"
+        },
+        "gStride02000518": {
+          "addr": "0x02000518"
+        },
+        "gFlags03002BA0": {
+          "addr": "0x03002BA0"
+        }
+      },
+      "callees": {
+        "func_08118508": "0x08118508",
+        "func_081184A8": "0x081184A8"
+      }
+    },
+    {
+      "name": "func_080AC284",
+      "addr": "0x080AC284",
+      "size": 1180,
+      "source": "src/game/func_080AC284.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "g_02029C44": {
+          "addr": "0x02029C44"
+        },
+        "g_02029970": {
+          "addr": "0x02029970"
+        },
+        "g_03002ED0": {
+          "addr": "0x03002ED0"
+        },
+        "g_08D2C240": {
+          "addr": "0x08D2C240"
+        },
+        "g_03002BA0": {
+          "addr": "0x03002BA0"
+        }
+      },
+      "callees": {
+        "func_08110CA0": "0x08110CA0"
+      }
+    },
+    {
+      "name": "func_080A688C",
+      "addr": "0x080A688C",
+      "size": 1036,
+      "source": "src/game/func_080A688C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gRam": {
+          "addr": "0x02029E70"
+        },
+        "gEntryTable": {
+          "addr": "0x08A43FAC"
+        }
+      },
+      "callees": {
+        "func_080A7ECC": "0x080A7ECC",
+        "func_080A2DFC": "0x080A2DFC",
+        "func_080A2E08": "0x080A2E08",
+        "func_080A62B0": "0x080A62B0",
+        "func_080A7F0C": "0x080A7F0C",
+        "func_080A30A8": "0x080A30A8",
+        "func_080A714C": "0x080A714C",
+        "_call_via_r1": "0x8116a20"
+      }
+    },
+    {
+      "name": "func_08112E74",
+      "addr": "0x08112E74",
+      "size": 1176,
+      "source": "src/game/func_08112E74.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-fno-thread-jumps"
+      ],
+      "symbols": {
+        "gRam02000000": {
+          "addr": "0x02000000"
+        },
+        "gReg02000514": {
+          "addr": "0x02000514"
+        },
+        "gStride02000518": {
+          "addr": "0x02000518"
+        },
+        "gFlags03002BA0": {
+          "addr": "0x03002BA0"
+        }
+      },
+      "callees": {
+        "func_081184A8": "0x081184A8",
+        "func_08118508": "0x08118508"
+      }
+    },
+    {
+      "name": "func_081127EC",
+      "addr": "0x081127EC",
+      "size": 1672,
+      "source": "src/game/func_081127EC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-fno-thread-jumps"
+      ],
+      "symbols": {
+        "gUnknown_03002BA0": {
+          "addr": "0x03002BA0"
+        },
+        "gUnknown_02000518": {
+          "addr": "0x02000518"
+        },
+        "gUnknown_02000514": {
+          "addr": "0x02000514"
+        },
+        "gUnknown_02000000": {
+          "addr": "0x02000000"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_08111D1C",
+      "addr": "0x08111D1C",
+      "size": 856,
+      "source": "src/game/func_08111D1C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gReg_03002BA0": {
+          "addr": "0x03002BA0"
+        },
+        "gBase_02000000": {
+          "addr": "0x02000000"
+        },
+        "gReg_04000010": {
+          "addr": "0x04000010"
+        },
+        "gDest_02000514": {
+          "addr": "0x02000514"
+        },
+        "gFlag_02000518": {
+          "addr": "0x02000518"
+        }
+      },
+      "callees": {
+        "func_08116BC0": "0x08116BC0",
+        "func_08116A58": "0x08116A58"
+      }
+    },
+    {
+      "name": "func_08085D20",
+      "addr": "0x08085D20",
+      "size": 1348,
+      "source": "src/game/func_08085D20.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTable_08A46150": {
+          "addr": "0x08A46150"
+        },
+        "gPtrArray_08D2BAE4": {
+          "addr": "0x08D2BAE4"
+        },
+        "gWord_08A69068": {
+          "addr": "0x08A69068"
+        },
+        "gWord_02028110": {
+          "addr": "0x02028110"
+        }
+      },
+      "callees": {
+        "func_080640F4": "0x080640F4",
+        "func_0810ADB8": "0x0810ADB8",
+        "func_080639A4": "0x080639A4"
+      }
+    },
+    {
+      "name": "func_08085870",
+      "addr": "0x08085870",
+      "size": 1200,
+      "source": "src/game/func_08085870.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gTable_08A46150": {
+          "addr": "0x08A46150"
+        },
+        "gPtrArray_08D2BAE4": {
+          "addr": "0x08D2BAE4"
+        },
+        "gWord_08A69068": {
+          "addr": "0x08A69068"
+        },
+        "gWord_02028110": {
+          "addr": "0x02028110"
+        },
+        "gRngState_03006C50": {
+          "addr": "0x03006C50"
+        }
+      },
+      "callees": {
+        "func_08087080": "0x08087080",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    },
+    {
+      "name": "func_08041598",
+      "addr": "0x08041598",
+      "size": 824,
+      "source": "src/game/func_08041598.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-mstructure-size-boundary=8",
+        "-fno-cse-follow-jumps"
+      ],
+      "symbols": {
+        "gDMA": {
+          "addr": "0x040000D4"
+        },
+        "gGameState": {
+          "addr": "0x020205A0"
+        },
+        "gNullTask": {
+          "addr": "0x03002C70"
+        },
+        "gAltDMA": {
+          "addr": "0x03002F1C"
+        }
+      },
+      "callees": {
+        "func_0800CF78": "0x0800CF78",
+        "func_0805BFE0": "0x0805BFE0",
+        "func_0810FD70": "0x0810FD70",
+        "func_0800CBAC": "0x0800CBAC",
+        "func_080030CC": "0x080030CC",
+        "func_0810D758": "0x0810D758",
+        "func_08004040": "0x08004040"
+      }
+    },
+    {
+      "name": "func_0810EFB4",
+      "addr": "0x0810EFB4",
+      "size": 1340,
+      "source": "src/game/func_0810EFB4.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-mstructure-size-boundary=8"
+      ],
+      "symbols": {
+        "gDisplayStatus": {
+          "addr": "0x04000004"
+        },
+        "gCount": {
+          "addr": "0x03006C20"
+        },
+        "gEntries": {
+          "addr": "0x030065A0"
+        },
+        "gBasePtr": {
+          "addr": "0x03003BE4"
+        },
+        "gPalette": {
+          "addr": "0x03003120"
+        },
+        "gTileFlags": {
+          "addr": "0x03003C00"
+        },
+        "gTbl1": {
+          "addr": "0x08D27188"
+        },
+        "gTbl2": {
+          "addr": "0x08D27189"
+        }
+      },
+      "callees": {}
+    },
+    {
+      "name": "func_0810B8EC",
+      "addr": "0x0810B8EC",
+      "size": 1098,
+      "source": "src/game/func_0810B8EC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "compiler": "toolchain/agbcc/bin/old_agbcc",
+      "symbols": {
+        "gCgb3Vol": {
+          "addr": "0x08A676C4"
+        }
+      },
+      "callees": {
+        "CgbModVol": "0x0810B884",
+        "CgbOscOff": "0x0810B834"
+      }
+    },
+    {
+      "name": "func_0810DDCC",
+      "addr": "0x0810DDCC",
+      "size": 2868,
+      "source": "src/game/func_0810DDCC.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork",
+        "-fno-strict-aliasing"
+      ],
+      "symbols": {
+        "gCursor": {
+          "addr": "0x03003F74"
+        },
+        "gIndex": {
+          "addr": "0x03003D00"
+        },
+        "gQueue": {
+          "addr": "0x03002B60"
+        },
+        "gDispCnt": {
+          "addr": "0x03003C00"
+        },
+        "gBgCntRegs": {
+          "addr": "0x03003120"
+        },
+        "gBgScrollRegs": {
+          "addr": "0x03003BF0"
+        }
+      },
+      "callees": {
+        "Div": "0x08115A8C"
+      }
+    },
+    {
+      "name": "func_08014A6C",
+      "addr": "0x08014A6C",
+      "size": 2392,
+      "source": "src/game/func_08014A6C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gMain": {
+          "addr": "0x020205A0"
+        },
+        "gInput": {
+          "addr": "0x02028110"
+        },
+        "gRandSeed": {
+          "addr": "0x03006C50"
+        },
+        "gCounter": {
+          "addr": "0x02024780"
+        },
+        "gTable_08A384D0": {
+          "addr": "0x08A384D0"
+        },
+        "gTable_08A416F6": {
+          "addr": "0x08A416F6"
+        },
+        "gData_08A41558": {
+          "addr": "0x08A41558"
+        },
+        "gAnimPtrTable": {
+          "addr": "0x08D2BD24"
+        }
+      },
+      "callees": {
+        "func_08003498": "0x08003498",
+        "func_08003DC0": "0x08003DC0",
+        "func_08005D08": "0x08005D08",
+        "func_080259BC": "0x080259BC",
+        "func_0800C7C8": "0x0800C7C8",
+        "func_080050B4": "0x080050B4",
+        "func_080A7850": "0x080A7850",
+        "func_0800DE84": "0x0800DE84",
+        "func_08003314": "0x08003314",
+        "func_080149DC": "0x080149DC",
+        "_call_via_r1": "0x08116A20"
+      }
+    },
+    {
+      "name": "func_08005D08",
+      "addr": "0x08005D08",
+      "size": 4808,
+      "source": "src/game/func_08005D08.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gUnknown_02027FE0": {
+          "addr": "0x02027FE0"
+        }
+      },
+      "callees": {
+        "func_080A60C8": "0x080A60C8",
+        "func_0800741C": "0x0800741C",
+        "func_08005ADC": "0x08005ADC",
+        "func_08005C30": "0x08005C30"
+      }
+    },
+    {
+      "name": "func_080B6B0C",
+      "addr": "0x080B6B0C",
+      "size": 7202,
+      "source": "src/game/func_080B6B0C.c",
+      "flags": [
+        "-O2",
+        "-mthumb-interwork"
+      ],
+      "symbols": {
+        "gBattle": {
+          "addr": "0x02029910"
+        },
+        "gFighters": {
+          "addr": "0x02029970"
+        },
+        "gHitBoxes": {
+          "addr": "0x02029C60"
+        },
+        "gBodyBoxes": {
+          "addr": "0x02029DA0"
+        },
+        "gSongTable": {
+          "addr": "0x08A69068"
+        },
+        "gMusicPlayers": {
+          "addr": "0x08D2BAE4"
+        },
+        "gCharacters": {
+          "addr": "0x08D2C7E4"
+        }
+      },
+      "callees": {
+        "func_080B89F8": "0x080B89F8",
+        "func_080B8CA8": "0x080B8CA8",
+        "func_080B64E8": "0x080B64E8",
+        "func_0810ADB8": "0x0810ADB8"
+      }
+    }
   ]
 }

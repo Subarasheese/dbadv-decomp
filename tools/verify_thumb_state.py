@@ -2,20 +2,23 @@
 
 from collections import Counter, deque
 import ctypes as ct
+from functools import partial
 import os
 from pathlib import Path
 import shlex
 import subprocess
 from tempfile import TemporaryDirectory
+import time
 
 import unicorn as uc
 from unicorn import arm_const
 
 from lift_thumb import Unsupported
 from concolic import ConcolicSearch
-from verify_lift import (SEED_CASES, Emulator, STACK, STACK_BOTTOM, STACK_LIMIT, STOP,
-                                   TOLERATED_FAULTS, fixture_in_ram,
-                                   POINTER_BLOCKS)
+from dead_edges import prove_dead
+from verify_lift import (SEED_CASES, Emulator, PROOF_SECONDS, STACK, STACK_BOTTOM,
+                                   STACK_LIMIT, STOP, TOLERATED_FAULTS,
+                                   fixture_in_ram, POINTER_BLOCKS)
 from lift_inputs import InputSearch, stack_argument_cases
 from lift_thumb_state import lift_thumb_state
 from verify_arm_state import Bus, CPSR, READ, REGS, State, WRITE
@@ -317,6 +320,36 @@ class ThumbStateEmulator(Emulator):
             covered.update(edges & wanted)
             search.record_success(edges)
             visited.update(self.visited)
+        prover = contract.get('prove_dead')
+        if 'status' not in result and prover is not None and wanted - covered:
+            deadline = time.monotonic() + PROOF_SECONDS
+            dead = {edge for edge in wanted - covered if not isinstance(edge[1], bool)}
+            settled = False
+            while dead and not settled:
+                settled = True
+                excluded = frozenset(dead)
+                for edge in sorted(excluded, key=str):
+                    if time.monotonic() > deadline:
+                        result['proof_budget_exhausted'] = True
+                        dead = set()
+                        break
+                    if not prover(edge, excluded=excluded):
+                        dead.remove(edge)
+                        settled = False
+            if dead:
+                wanted -= dead
+                result['edges_total'] = len(wanted)
+                result['proved_infeasible_edges'] = [
+                    [f'0x{pc:08X}', f'0x{target:08X}'] for pc, target in sorted(dead)]
+                reachable, todo = set(), [entry]
+                while todo:
+                    pc = todo.pop()
+                    if pc in reachable:
+                        continue
+                    reachable.add(pc)
+                    succs = contract['branch_outcomes'].get(pc, graph[pc].successors)
+                    todo.extend(t for t in succs if (pc, t) not in dead)
+                result['instructions_reachable'] = len(reachable)
         if 'status' not in result:
             if len(valid) >= 4 and covered == wanted and reachable <= visited:
                 result['status'] = 'verified'
@@ -385,6 +418,10 @@ def verification_contract(lifter, entry, graph):
              and step.insn.operands[0].imm not in graph}
     branches = {pc: step.successors for pc, step in graph.items()
                 if len(set(step.successors)) > 1}
+    outcomes = lifter.branch_outcomes(entry, graph, branches)
+    prover = (partial(prove_dead, rom=lifter.image, base=lifter.base, graph=graph,
+                      states=lifter.branch_states, entry=entry)
+              if lifter.branch_states is not None else None)
     argument_inputs = {}
     return {
         'call_sites': calls,
@@ -392,7 +429,8 @@ def verification_contract(lifter, entry, graph):
         'indirect_sites': {pc: (step.indirect_register, 2) for pc, step in graph.items()
                            if step.indirect_register is not None and step.insn.size == 2},
         'branches': branches,
-        'branch_outcomes': lifter.branch_outcomes(entry, graph, branches),
+        'branch_outcomes': outcomes,
+        'prove_dead': prover,
         'compare_loads': lifter.compare_loads(entry, graph, branches, argument_inputs=argument_inputs),
         'argument_inputs': argument_inputs,
         'local_frame': None,

@@ -45,7 +45,8 @@ def main():
         protected.append({'start': a - base, 'end': a - base + s, 'type': 'func',
                           'name': f['name'], 'source': f['source'], 'verified': True,
                           'flags': f.get('flags', ['-O2']),
-                          'symbols': f.get('symbols', {}), 'callees': f.get('callees', {})})
+                          'symbols': f.get('symbols', {}), 'callees': f.get('callees', {}),
+                          'compiler': f.get('compiler')})
     for l in libs:
         a = int(l['addr'], 0); s = int(l['size'])
         protected.append({'start': a - base, 'end': a - base + s, 'type': 'lib',
@@ -113,6 +114,7 @@ def main():
             'addr': '0x%08X' % a, 'start': u['start'], 'size': u['end'] - u['start'],
             'end': u['end'], 'type': u['type'], 'name': u['name'],
             'source': u.get('source'), 'verified': u.get('verified', False),
+            **({'compiler': u['compiler']} if u.get('compiler') else {}),
             **({'flags': u['flags'], 'symbols': u['symbols'], 'callees': u['callees']}
                if u['type'] == 'func' else {}),
             **({'member': u.get('member'), 'archive': u.get('archive'),

@@ -34,16 +34,17 @@ library members of the `agbcc` toolchain in the ROM, 492 bytes in all:
 | `memset.o` | `libc.a` | `0x08118508` | 84 |
 
 `memcpy`/`memset` are compiler-specific C. With relocations allowed,
-`tools/map_libraries.py` matches 18 members (7,280 bytes) into
+`tools/map_libraries.py` matches 17 members (7,272 bytes) into
 `config/library.json`, including `_divsi3`, `_modsi3`, `_udivsi3`,
-`_umodsi3`, `dp-bit` and `fp-bit`. Two short matches, `mlock.o` at
-`0x08002F8C` (8 bytes) and `errno.o` at `0x080A2C68` (12 bytes), are
-plausible but unconfirmed.
+`_umodsi3`, `dp-bit` and `fp-bit`. One short match, `errno.o` at
+`0x080A2C68` (12 bytes), is plausible but unconfirmed.
 
 Game code is compiled with `-O2 -mthumb-interwork`. The newlib libm in the
 ROM was built without `-mthumb-interwork`: `powf` (`0x08115AD4`) returns with
 `pop {r4-r7, pc}` and calls the soft-float helpers directly, so its entry in
-`config/functions.json` sets `"flags": ["-O2"]`.
+`config/functions.json` sets `"flags": ["-O2"]`. The C half of the m4a sound
+library came prebuilt from the older compiler: `CgbSound` (`0x0810B8EC`)
+matches with `old_agbcc`, set by `"compiler"` in its entry.
 
 ## Code range
 
@@ -93,8 +94,18 @@ from the ROM by `tools/asm_unit.py`:
 - `0x08115AA0`: `SoftReset` from the BIOS-call library. It clears IME, sets
   `sp` and issues `svc 1` and `svc 0`; setting `sp` cannot be written in C.
 
-`0x080B6B0C` (7,204 bytes) is compiled C that neither the lifter nor a
-byte match covers yet. It stays a plain ROM unit until it is C.
+## Lifting results
+
+The full run of 2026-12-23 covered 4,279 candidates and verified 4,242. Three
+more stopped on a saved case that overlaps the startup code copied to IWRAM.
+Rerun without saved cases, `0x08069CD8` and `0x080A1CAC` verified and
+`0x08071A18` missed one of its 32 branch outcomes. Eight unverified candidates
+are byte-matched, and 158 byte-matched units are not lifted at all. Together
+that is 4,410 of 4,437 functions.
+
+Coverage counts only outcomes that Z3 cannot rule out. Those proofs assume
+that memory accesses are aligned and hit mapped regions, and that the stack
+pointer lies between `0x03007800` and `0x03007F00`.
 
 ## Lifting observations
 

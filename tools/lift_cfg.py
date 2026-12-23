@@ -415,7 +415,7 @@ class ControlFlowLifter(Lifter):
         by ordinary control flow, such as a jump back to the top of a loop."""
         if target in self.long_branches.get(entry, ()) or target in self.inferred_long_branches.get(entry, ()):
             return True
-        if not entry < target < entry + self.max_size or abs(target - (pc + 4)) < 2048:
+        if not entry < target < entry + self.max_size or abs(target - (pc + 4)) < 1536:
             return False
         if not self.saves_lr(entry) or not self.unbalanced_tail(target):
             return False
@@ -521,7 +521,7 @@ class ControlFlowLifter(Lifter):
             if step.insn.mnemonic != 'bl' or step.long_branch or step.indirect_register is not None:
                 continue
             target, after = step.insn.operands[0].imm, pc + 4
-            if not addr < target < addr + limit or abs(target - after) < 2048:
+            if not addr < target < addr + limit or abs(target - after) < 1536:
                 continue
             offset = after - self.base
             if (self.rom[offset:offset + 2] == b'\0\0' and after % 4 == 2) or after in literals:
@@ -611,7 +611,7 @@ class ControlFlowLifter(Lifter):
             inside = {target for pc, step in graph.items() if step.insn.mnemonic == 'bl'
                       and not step.long_branch and step.indirect_register is None
                       for target in (step.insn.operands[0].imm,)
-                      if target in graph and target != addr and abs(target - (pc + 4)) >= 2048}
+                      if target in graph and target != addr and abs(target - (pc + 4)) >= 1536}
             if inside:
                 self.inferred_long_branches.setdefault(addr, set()).update(inside)
                 return self.decode(addr, limit, shared_tails=shared_tails)

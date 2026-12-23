@@ -82,8 +82,12 @@ SIMPLE_MMIO_MASKS = {
     **{MMIO + off: 0xFFFF for off in range(0x60, 0xA8, 2)},  # Sound registers + FIFO_A/B
     **{MMIO + off: 0xFFFF for off in range(0xB0, 0xD4, 2)},  # DMA0..DMA2 (disable-only)
     **{MMIO + off: 0xFFFF for off in range(0x100, 0x110, 2)},  # TM0..TM3
+    **{MMIO + off: 0xFFFF for off in range(0x120, 0x12C, 2)},  # SIOMULTI0..3, SIOCNT, SIOMLT_SEND
     KEY_INPUT: KEY_MASK,
     MMIO + 0x132: 0xC3FF,  # KEYCNT
+    MMIO + 0x134: 0xFFFF,  # RCNT
+    MMIO + 0x140: 0xFFFF,  # JOYCNT
+    **{MMIO + off: 0xFFFF for off in range(0x150, 0x15A, 2)},  # JOY_RECV, JOY_TRANS, JOYSTAT
     MMIO + 0x204: 0x5FFF,  # WAITCNT
     IRQ_MASTER: 1,
     IRQ_MASTER + 2: 0,     # upper halfword of 32-bit IME
@@ -314,8 +318,9 @@ def fixture_with_mocks(address, size):
 
 def fixture_in_memory(address, size):
     return (fixture_in_ram(address, size) or in_mock_table(address, size)
-            or (address, size) in IRQ_ACCESSES or
-            (size == 2 and address in SIMPLE_MMIO_MASKS))
+            or (address, size) in IRQ_ACCESSES
+            or (size == 2 and address == DMA3_CONTROL)
+            or (size == 2 and address in SIMPLE_MMIO_MASKS))
 
 
 def bios_arctan2(x, y):
@@ -1066,6 +1071,10 @@ class Emulator:
         return None
 
     def dma_stack_write_allowed(self, start, end):
+        if self.frame_offset(start) is not None:
+            return self.frame_base <= start < end <= self.frame_base + self.frame_size
+        if not self.links and self.frame_size == 0:
+            return self.uc.reg_read(arm.UC_ARM_REG_SP) <= start < end <= STACK
         if self.callee_stack_offset(start) is None:
             return False
         return self.uc.reg_read(arm.UC_ARM_REG_SP) <= start < end <= self.links[0][1]
@@ -1161,7 +1170,11 @@ class Emulator:
             dest += dest_step
         # The instruction after an immediate DMA can read the last DMA value.
         self.next_dma_latch = self.dma_transfer_latch[:width] * (4 // width)
-        self.dma3[DMA3_CONTROL] = control & ~0x8000
+        if self.dma3_busy_period:
+            self.dma3[DMA3_CONTROL] = control | 0x8000
+            self.dma3_busy_left = self.dma3_busy_period
+        else:
+            self.dma3[DMA3_CONTROL] = control & ~0x8000
 
     def dma3_open_bus(self, addr, size):
         pc, cpsr = self.uc.reg_read_batch((arm.UC_ARM_REG_PC, arm.UC_ARM_REG_CPSR))
@@ -1187,6 +1200,10 @@ class Emulator:
                 offset = addr - DMA3_COUNT
                 control = self.dma3.get(DMA3_CONTROL, 0) << 16
                 result = (control >> (8 * offset)) & ((1 << (8 * size)) - 1)
+                if self.dma3_busy_left > 0 and addr + size > DMA3_CONTROL:
+                    self.dma3_busy_left -= 1
+                    if self.dma3_busy_left == 0:
+                        self.dma3[DMA3_CONTROL] = self.dma3.get(DMA3_CONTROL, 0) & ~0x8000
             else:
                 result = None
             if result is None:
@@ -1447,6 +1464,8 @@ class Emulator:
         if stack_args:
             emu.mem_write(STACK, struct.pack('<%dI' % stack_args, *args[len(ARG_REGS):]))
         self.irq_enable = self.irq_pending = 0
+        self.dma3, self.dma_budget = {}, 0x10000
+        self.dma3_busy_period = self.dma3_busy_left = 0
         self.plain_mmio = {}
         self.simple_mmio = {addr: (KEY_MASK if addr == KEY_INPUT else 0) for addr in SIMPLE_MMIO_MASKS}
         # Replacing callees is chosen per case, by memory in the mock table.
@@ -1469,6 +1488,11 @@ class Emulator:
                     self.irq_enable = word & IRQ_MASK
                 if address == IRQ_PENDING or len(data) == 4:
                     self.irq_pending = (word >> (16 if len(data) == 4 else 0)) & IRQ_MASK
+            elif address == DMA3_CONTROL and len(data) == 2:
+                word = int.from_bytes(data, 'little')
+                self.dma3[DMA3_CONTROL] = word & 0xFFE0
+                self.dma3_busy_period = (word & 0xF) if (word & 0x8000) else 0
+                self.dma3_busy_left = self.dma3_busy_period
             elif address in SIMPLE_MMIO_MASKS:
                 mask = SIMPLE_MMIO_MASKS[address]
                 if address == DISPSTAT:
@@ -1515,7 +1539,6 @@ class Emulator:
                 if isinstance(spec, ObservedLoad):
                     self.compared_registers.setdefault(spec.comparison, []).append(
                         (branch, spec.peer_register))
-        self.dma3, self.dma_budget = {}, 0x10000
         self.dma_latch = self.next_dma_latch = self.dma_transfer_latch = None
         self.bios_transfer_budget = BIOS_TRANSFER_BUDGET
         self.stack_written, self.edges = set(), set()
@@ -1593,15 +1616,20 @@ class Emulator:
                                       mock_auto=struct.pack('<I', MOCK_AUTO),
                                       pointers=POINTER_BLOCKS,
                                       successors=lifted.get('successors'))
-        timeouts = tolerated = long_runs = 0
+        timeouts = tolerated = long_runs = dma_busy_replays = 0
         errors, tolerant_errors = Counter(), Counter()
+        extra_cases = []
         baseline = iter(cases)
         while True:
-            case = next(baseline, None)
+            case = extra_cases.pop(0) if extra_cases else next(baseline, None)
             if case is None and search is not None and (len(valid) < MIN_VALID or covered != wanted):
                 case = search.next_case(wanted - covered, bool(valid))
+                if case is not None and any(self.overlaps_executable(a, len(d)) for a, d in case[2]):
+                    continue
             if case is None and concolic is not None and covered != wanted:
                 case = concolic.next_case(wanted - covered)
+                if case is not None and any(self.overlaps_executable(a, len(d)) for a, d in case[2]):
+                    continue
             if case is None:
                 break
             args, fill, memory = case
@@ -1619,36 +1647,44 @@ class Emulator:
                     result['original_execution_error'] = error
                 break
             frame_fill = None
+            lazy = False
             if error == UNWRITTEN_FRAME:
                 # A read of a local the run never wrote: the case counts if
                 # the original's result and effects do not depend on it.
-                runs = []
-                for byte in FRAME_FILLS:
-                    self.frame_fill = byte
-                    runs.append(self.run(entry, args, fill, memory, False, lifted,
-                                         instructions, stubs, steps))
-                self.frame_fill = None
-                (first, first_error, first_edges), second = runs
-                usable = (not first_error and not second[1]
-                          and not (first_edges | second[2]) & impossible)
-                if usable and (first, first_edges) != (second[0], second[2]):
-                    # The original depends on what the frame held. The C keeps
-                    # locals in a frame laid out the same way, so it must
-                    # depend on it identically: check the second fill here,
-                    # and the first one below.
-                    self.frame_fill = FRAME_FILLS[1]
-                    compiled, compiled_error, _ = self.run(
-                        CODE, args, fill, memory, True, lifted, instructions, stubs, steps * 4)
+                for try_lazy in (False, True):
+                    runs = []
+                    for byte in FRAME_FILLS:
+                        self.frame_fill = byte
+                        runs.append(self.run(entry, args, fill, memory, False, lifted,
+                                             instructions, stubs, steps, lazy=try_lazy))
                     self.frame_fill = None
-                    usable = not compiled_error and compiled == second[0]
-                if usable:
-                    original, error, edges = first, None, first_edges
-                    frame_fill = FRAME_FILLS[0]
-                elif not first_error:
-                    error = 'result depends on unwritten local frame'
+                    (first, first_error, first_edges), second = runs
+                    usable = (not first_error and not second[1]
+                              and not (first_edges | second[2]) & impossible)
+                    if usable and (first, first_edges) != (second[0], second[2]):
+                        # The original depends on what the frame held. The C keeps
+                        # locals in a frame laid out the same way, so it must
+                        # depend on it identically: check the second fill here,
+                        # and the first one below.
+                        self.frame_fill = FRAME_FILLS[1]
+                        compiled, compiled_error, _ = self.run(
+                            CODE, args, fill, memory, True, lifted, instructions, stubs,
+                            steps * 4, lazy=try_lazy)
+                        self.frame_fill = None
+                        usable = not compiled_error and compiled == second[0]
+                    if usable:
+                        original, error, edges, lazy = first, None, first_edges, try_lazy
+                        frame_fill = FRAME_FILLS[0]
+                        if try_lazy:
+                            tolerated += 1
+                        break
+                    if not first_error:
+                        error = 'result depends on unwritten local frame'
+                        break
+                    if try_lazy or first_error not in TOLERATED_FAULTS:
+                        break
             if search is not None and (len(valid) < MIN_VALID or covered != wanted):
                 search.observe(self, case, edges & wanted, error)
-            lazy = False
             if error in TOLERATED_FAULTS:
                 retried, retry_error, retry_edges = self.run(
                     entry, args, fill, memory, False, lifted, instructions, stubs, steps, lazy=True)
@@ -1728,6 +1764,11 @@ class Emulator:
                             break
                 break
             valid.add((args, fill, memory))
+            if (self.dma3 and dma_busy_replays < 8
+                    and not any(a == DMA3_CONTROL for a, _ in memory)
+                    and (covered | (edges & wanted)) != wanted):
+                dma_busy_replays += 1
+                extra_cases.append((args, fill, memory + ((DMA3_CONTROL, b'\x03\x80'),)))
             # The cases that first covered each outcome, plainly if any did,
             # and enough to verify, are kept for the next run to replay. A
             # case that covers a new outcome is kept even past SEED_CASES, so

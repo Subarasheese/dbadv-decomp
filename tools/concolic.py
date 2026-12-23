@@ -246,7 +246,9 @@ class Tracer:
                                     int.from_bytes(self.rom[1][start:start + width], 'little'),
                                     address_node.sup))
         register = address & ~1
-        if register in INPUT_REGISTERS and address + width <= register + 2:
+        if register in INPUT_REGISTERS and (
+                address + width <= register + 2
+                or (width == 4 and address == register and register + 2 in INPUT_REGISTERS)):
             return self.read_register(register, address, width)
         parts = []
         symbolic = False
@@ -283,10 +285,16 @@ class Tracer:
                             support(*parts)))
 
     def read_register(self, register, address, width):
-        """A read-only hardware register that a case sets, such as VCOUNT."""
-        word = getattr(self.emu, 'simple_mmio', {}).get(register)
+        """A hardware register that a case sets, such as VCOUNT or SIO."""
+        mmio = getattr(self.emu, 'simple_mmio', {})
+        word = mmio.get(register)
         if word is None:
             return None
+        if width == 4:
+            high = mmio.get(register + 2)
+            if high is None:
+                return None
+            word |= high << 16
         parts = []
         for byte in range(address, address + width):
             value = (word >> (8 * (byte - register))) & 0xFF
@@ -296,6 +304,9 @@ class Tracer:
             part = self.shadow[byte]
             parts.append(value if part is None else part)
         self.loads[register] = 2
+        if width == 4:
+            self.loads[register + 2] = 2
+            return bounded(Node('bytes', tuple(parts), None, word, support(*parts)))
         if width == 1:
             return parts[0]
         value = (word >> (8 * (address - register))) & 0xFFFF
@@ -645,8 +656,9 @@ COMBINE_CONDITIONS = 4
 COMBINE_SEEDS = 4
 COMBINE_PROPOSALS = 48
 EXPLORE_PROPOSALS = 6
-# Read-only hardware registers a case sets: VCOUNT and KEYINPUT.
-INPUT_REGISTERS = frozenset((0x04000006, 0x04000130))
+# Hardware registers a case sets: DISPSTAT, VCOUNT, KEYINPUT, and SIO registers.
+INPUT_REGISTERS = frozenset((0x04000004, 0x04000006, 0x04000130, 0x04000134,
+                             *range(0x04000120, 0x0400012C, 2)))
 # Proposals from older conditions not yet flipped for the branch.
 EXPLORE_DEEPER = 2
 BUDGET_PER_EDGE = 32

@@ -156,10 +156,16 @@ class Path:
         self.flags = {name: z3.Bool(self.name(name)) for name in 'nzcv'}
         self.mem = z3.Array(self.name('mem'), z3.BitVecSort(32), z3.BitVecSort(8))
         self.rom_array = z3.Array(self.name('rom'), z3.BitVecSort(32), z3.BitVecSort(8))
+        self.dma3_known = z3.BoolVal(False)
+        self.dma3_val = bv(0)
         self.constraints = []
         # When set, RAM reads are new unknowns: a coarser model that keeps
         # queries small where memory does not decide the outcome.
         self.forget_ram = False
+        self.sp_escaped = True
+        self.sp_base = self.regs[13]
+        self.sp_delta = 0
+        self.sp_writes = {}
 
     def name(self, prefix):
         self.fresh += 1
@@ -199,12 +205,61 @@ class Path:
         value = parts[0] if width == 1 else z3.Concat(*parts)
         return z3.ZeroExt(32 - 8 * width, value) if width < 4 else value
 
+    @staticmethod
+    def mapped_ram(address):
+        ewram = z3.And(z3.UGE(address, bv(0x02000000)), z3.ULT(address, bv(0x02040000)))
+        iwram = z3.And(z3.UGE(address, bv(0x03000000)), z3.ULT(address, bv(0x03008000)))
+        pal = z3.And(z3.UGE(address, bv(0x05000000)), z3.ULT(address, bv(0x05000400)))
+        vram = z3.And(z3.UGE(address, bv(0x06000000)), z3.ULT(address, bv(0x06018000)))
+        oam = z3.And(z3.UGE(address, bv(0x07000000)), z3.ULT(address, bv(0x07000400)))
+        return z3.Or(ewram, iwram, pal, vram, oam)
+
+    @staticmethod
+    def mapped_io(address):
+        off = address & 0xFFFF
+        return z3.And(z3.Extract(31, 16, address) == 0x0400, z3.Or(
+            z3.ULT(off, 0x0056),
+            z3.And(z3.UGE(off, 0x0060), z3.ULT(off, 0x00A8)),
+            z3.And(z3.UGE(off, 0x00B0), z3.ULT(off, 0x00E0)),
+            z3.And(z3.UGE(off, 0x0100), z3.ULT(off, 0x0110)),
+            z3.And(z3.UGE(off, 0x0120), z3.ULT(off, 0x012C)),
+            z3.And(z3.UGE(off, 0x0130), z3.ULT(off, 0x0136)),
+            z3.And(z3.UGE(off, 0x0140), z3.ULT(off, 0x0142)),
+            z3.And(z3.UGE(off, 0x0150), z3.ULT(off, 0x015A)),
+            z3.And(z3.UGE(off, 0x0200), z3.ULT(off, 0x020A)),
+        ))
+
+    @staticmethod
+    def mapped_io_read(address):
+        """Readable GBA I/O registers (excluding write-only BGxOFS/affine/WIN*
+        at 0x0010..0x0047, write-only DMA3 SAD/DAD at 0x00D4..0x00DB, and
+        unmapped holes)."""
+        off = address & 0xFFFF
+        return z3.And(z3.Extract(31, 16, address) == 0x0400, z3.Or(
+            z3.ULT(off, 0x0010),
+            z3.And(z3.UGE(off, 0x0048), z3.ULT(off, 0x0056)),
+            z3.And(z3.UGE(off, 0x0060), z3.ULT(off, 0x0086)),
+            z3.And(z3.UGE(off, 0x0088), z3.ULT(off, 0x00A8)),
+            z3.And(z3.UGE(off, 0x00B0), z3.ULT(off, 0x00D4)),
+            z3.And(z3.UGE(off, 0x00DC), z3.ULT(off, 0x00E0)),
+            z3.And(z3.UGE(off, 0x0100), z3.ULT(off, 0x0110)),
+            z3.And(z3.UGE(off, 0x0120), z3.ULT(off, 0x012C)),
+            z3.And(z3.UGE(off, 0x0130), z3.ULT(off, 0x0136)),
+            z3.And(z3.UGE(off, 0x0140), z3.ULT(off, 0x0142)),
+            z3.And(z3.UGE(off, 0x0150), z3.ULT(off, 0x015A)),
+            z3.And(z3.UGE(off, 0x0200), z3.ULT(off, 0x020A)),
+        ))
+
     def load(self, address, width, signed):
         address = z3.simplify(address)
         aligned = address & (width - 1) == 0
-        top = self.region(address)
-        ram = z3.Or(top == 2, top == 3)
-        rom = z3.And(z3.UGE(top, 8), z3.ULE(top, 13))
+        det_ram = self.mapped_ram(address)
+        io = self.mapped_io_read(address)
+        rom = z3.And(z3.UGE(address, bv(0x08000000)), z3.ULT(address, bv(0x0A000000)))
+        # Non-faulting GBA memory reads must lie in a mapped region and be aligned.
+        self.constraints.append(z3.Or(det_ram, io, rom))
+        if width > 1:
+            self.constraints.append(aligned)
         if z3.is_bv_value(address):
             value = address.as_long()
             if ROM_START <= value < ROM_END and value % width == 0:
@@ -214,12 +269,24 @@ class Path:
         table = self.rom_table(address, width)
         if table is not None:
             # A lookup in a small ROM table reads the image's bytes.
-            return self.extend(z3.If(aligned, table, self.unknown(width)), width, signed)
+            return self.extend(table, width, signed)
         ram_value = (self.unknown(width) if self.forget_ram
-                     else self.read(self.mem, self.canonical(address), width))
+                     else self.read(self.mem, address, width))
         rom_value = self.read(self.rom_array, address & 0x01FFFFFF, width)
-        value = z3.If(z3.And(aligned, ram), ram_value,
-                      z3.If(z3.And(aligned, rom), rom_value, self.unknown(width)))
+        io_off = address & 0xFFFF
+        vol_io = z3.And(io, z3.Or(
+            z3.And(z3.UGE(io_off, 0x0004), z3.ULE(io_off, 0x0007)),
+            z3.And(z3.UGE(io_off, 0x0050), z3.ULE(io_off, 0x0055)),
+            z3.And(z3.UGE(io_off, 0x00DC), z3.ULE(io_off, 0x00DF)),
+            z3.And(z3.UGE(io_off, 0x0128), z3.ULE(io_off, 0x0129)),
+            z3.And(z3.UGE(io_off, 0x0130), z3.ULE(io_off, 0x0133)),
+            z3.And(z3.UGE(io_off, 0x0200), z3.ULE(io_off, 0x0209)),
+        ))
+        nonvol_io = z3.And(io, z3.Not(vol_io))
+        dma3_hit = z3.And(address == bv(0x040000DE), self.dma3_known) if width == 2 else z3.BoolVal(False)
+        value = z3.If(dma3_hit, self.dma3_val,
+                      z3.If(z3.Or(det_ram, nonvol_io), ram_value,
+                            z3.If(rom, rom_value, self.unknown(width))))
         return self.extend(z3.simplify(value), width, signed)
 
     def rom_table(self, address, width):
@@ -256,18 +323,39 @@ class Path:
     def store(self, address, value, width):
         address = z3.simplify(address)
         aligned = address & (width - 1) == 0
-        top = self.region(address)
-        ram = z3.Or(top == 2, top == 3)
-        place = self.canonical(address)
+        det_ram = self.mapped_ram(address)
+        io = self.mapped_io(address)
+        self.constraints.append(z3.Or(det_ram, io))
+        if width > 1:
+            self.constraints.append(aligned)
         written = self.mem
         for offset in range(width):
-            written = z3.Store(written, place + offset, z3.Extract(8 * offset + 7, 8 * offset, value))
-        # An I/O store can start a DMA transfer into RAM, and the model does
-        # not place unaligned RAM stores: memory becomes unknown. Stores to
-        # other regions never change RAM.
-        unknown = z3.Or(top == 4, z3.And(ram, z3.Not(aligned)))
+            written = z3.Store(written, address + offset, z3.Extract(8 * offset + 7, 8 * offset, value))
+        # Only DMA0..DMA3 control high halfwords with bit 15 set (enable bit)
+        # can start a DMA transfer into RAM; a 16-bit write to DMA3CNT_H
+        # (0x040000DE) with bit 15 clear disables DMA3 and stores value & 0xFFE0.
+        io_off = address & 0xFFFF
+        dma_io = z3.And(z3.Extract(31, 16, address) == 0x0400, z3.Or(
+            z3.And(z3.UGE(io_off, 0x00B8), z3.ULE(io_off, 0x00BB)),
+            z3.And(z3.UGE(io_off, 0x00C4), z3.ULE(io_off, 0x00C7)),
+            z3.And(z3.UGE(io_off, 0x00D0), z3.ULE(io_off, 0x00D3)),
+            z3.And(z3.UGE(io_off, 0x00DC), z3.ULE(io_off, 0x00DF)),
+        ))
+        dma_enable = (
+            z3.Extract(15, 15, value) == 1 if width == 2 else
+            z3.Extract(31, 31, value) == 1 if width == 4 else
+            z3.Extract(7, 7, value) == 1
+        )
+        dma_start = z3.And(dma_io, dma_enable)
+        dma3_stop = (z3.And(address == bv(0x040000DE), z3.Extract(15, 15, value) == 0)
+                     if width == 2 else z3.BoolVal(False))
+        dma3_touch = z3.And(z3.Extract(31, 16, address) == 0x0400,
+                            z3.UGE(io_off, 0x00DC), z3.ULE(io_off, 0x00DF))
+        self.dma3_known = z3.simplify(z3.If(dma3_stop, z3.BoolVal(True),
+                                            z3.If(dma3_touch, z3.BoolVal(False), self.dma3_known)))
+        self.dma3_val = z3.simplify(z3.If(dma3_stop, value & bv(0xFFE0), self.dma3_val))
         fresh = z3.Array(self.name('mem'), z3.BitVecSort(32), z3.BitVecSort(8))
-        merged = z3.If(z3.And(ram, aligned), written, z3.If(unknown, fresh, self.mem))
+        merged = z3.If(dma_start, fresh, z3.If(z3.Or(det_ram, io), written, self.mem))
         self.mem = z3.simplify(merged)
 
     # -- operands ----------------------------------------------------
@@ -368,7 +456,14 @@ class Path:
             self.regs[index] = self.symbol('ret')
         for name in 'nzcv':
             self.flags[name] = z3.Bool(self.name(name))
-        self.mem = z3.Array(self.name('mem'), z3.BitVecSort(32), z3.BitVecSort(8))
+        fresh = z3.Array(self.name('mem'), z3.BitVecSort(32), z3.BitVecSort(8))
+        if not self.sp_escaped and self.sp_delta is not None and self.sp_writes:
+            for rel_off, byte_expr in self.sp_writes.items():
+                if rel_off >= self.sp_delta:
+                    fresh = z3.Store(fresh, self.canonical(self.sp_base + rel_off), byte_expr)
+        self.mem = fresh
+        self.dma3_known = z3.BoolVal(False)
+        self.dma3_val = bv(0)
 
     # -- instructions ------------------------------------------------
     def execute(self, insn, pc, following):
@@ -396,12 +491,27 @@ class Path:
             return
         if m in ('str', 'strb', 'strh'):
             width = {'str': 4, 'strb': 1, 'strh': 2}[m]
-            self.store(self.address(insn, ops[1], pc), self.reg(insn, ops[0].reg, pc), width)
+            val = self.reg(insn, ops[0].reg, pc)
+            self.store(self.address(insn, ops[1], pc), val, width)
+            if (not self.sp_escaped and self.sp_delta is not None
+                    and ops[1].type == arm_const.ARM_OP_MEM
+                    and ops[1].mem.base == arm_const.ARM_REG_SP
+                    and not ops[1].mem.index):
+                base_off = self.sp_delta + ops[1].mem.disp
+                for offset in range(width):
+                    self.sp_writes[base_off + offset] = z3.Extract(8 * offset + 7, 8 * offset, val)
             return
         if m == 'push':
             sp = self.regs[13] - 4 * len(ops)
+            if self.sp_delta is not None:
+                self.sp_delta -= 4 * len(ops)
             for index, op in enumerate(ops):
-                self.store(sp + 4 * index, self.reg(insn, op.reg, pc), 4)
+                val = self.reg(insn, op.reg, pc)
+                self.store(sp + 4 * index, val, 4)
+                if not self.sp_escaped and self.sp_delta is not None:
+                    for offset in range(4):
+                        self.sp_writes[self.sp_delta + 4 * index + offset] = z3.Extract(
+                            8 * offset + 7, 8 * offset, val)
             self.regs[13] = sp
             return
         if m == 'pop':
@@ -411,6 +521,8 @@ class Path:
                     continue
                 self.set(insn, op.reg, self.load(sp + 4 * index, 4, False))
             self.regs[13] = sp + 4 * len(ops)
+            if self.sp_delta is not None:
+                self.sp_delta += 4 * len(ops)
             return
         if m in ('ldm', 'stm', 'ldmia', 'stmia'):
             base_reg = ops[0].reg
@@ -439,6 +551,11 @@ class Path:
             if ops[1].type == arm_const.ARM_OP_REG and ops[1].reg == arm_const.ARM_REG_PC and len(ops) == 3:
                 left = bv((pc + 4) & ~3)
             self.set(insn, ops[0].reg, left + right if m == 'add' else left - right)
+            if ops[0].reg == arm_const.ARM_REG_SP:
+                if self.sp_delta is not None and ops[-1].type == arm_const.ARM_OP_IMM:
+                    self.sp_delta += ops[-1].imm if m == 'add' else -ops[-1].imm
+                else:
+                    self.sp_delta = None
             return
         if m in ('movs', 'mvns'):
             value = self.value(insn, ops[1], pc)
@@ -563,13 +680,26 @@ def value_condition(symbol, value):
     return None
 
 
+def has_escaped_sp(graph):
+    """True when any instruction copies or adds sp into another register."""
+    for step in graph.values():
+        insn = step.insn
+        ops = insn.operands
+        if not ops or ops[0].type != arm_const.ARM_OP_REG or ops[0].reg == arm_const.ARM_REG_SP:
+            continue
+        if any(op.type == arm_const.ARM_OP_REG and op.reg == arm_const.ARM_REG_SP for op in ops[1:]):
+            return True
+    return False
+
+
 def satisfiable(rom, base, graph, states, sequence, taken):
     """Whether the path sequence (addresses, ending at the branch) can end
     with the branch going to taken."""
     path = Path(rom, base)
+    path.sp_escaped = has_escaped_sp(graph)
     sp = path.regs[13]
     start = [facts(path, states, sequence[0], value_condition),
-             sp & 3 == 0, z3.UGE(sp, 0x03000100), z3.ULE(sp, 0x03008000)]
+             sp & 3 == 0, z3.UGE(sp, 0x03007800), z3.ULE(sp, 0x03007F00)]
     try:
         for index, pc in enumerate(sequence):
             following = sequence[index + 1] if index + 1 < len(sequence) else taken
@@ -687,8 +817,10 @@ def fresh_state(path):
     path.regs = [path.symbol('r%d' % n) for n in range(16)]
     path.flags = {name: z3.Bool(path.name(name)) for name in 'nzcv'}
     path.mem = z3.Array(path.name('mem'), z3.BitVecSort(32), z3.BitVecSort(8))
+    path.dma3_known = z3.BoolVal(False)
+    path.dma3_val = bv(0)
     sp = path.regs[13]
-    return [sp & 3 == 0, z3.UGE(sp, 0x03000100), z3.ULE(sp, 0x03008000)]
+    return [sp & 3 == 0, z3.UGE(sp, 0x03007800), z3.ULE(sp, 0x03007F00)]
 
 
 def prove_by_definitions(edge, *, rom, base, graph, states, entry, predecessors):
@@ -722,34 +854,96 @@ def prove_by_definitions(edge, *, rom, base, graph, states, entry, predecessors)
         if not used:
             return False
         idom = dominators(graph, entry)
-        definitions = {}
-        for reg in used:
-            site = last_writer(graph, predecessors, idom, block[0], reg)
-            if site is not None and site not in block:
-                definitions[reg] = site
-        if not definitions:
-            return False
         path = Path(rom, base)
         path.forget_ram = True
         constraints = []
-        values = {}
-        for reg, site in definitions.items():
-            run_to = block_of(graph, predecessors, site)
+
+        def resolve_defs(target_path, target_constraints, target_block, regs, depth, seen, cache):
+            defs = {}
+            for reg in regs:
+                if (target_block[0], reg) in seen:
+                    continue
+                site = last_writer(graph, predecessors, idom, target_block[0], reg)
+                if site is not None and site not in target_block:
+                    defs[reg] = site
+            if not defs:
+                return {}
+            out = {}
+            for reg, site in defs.items():
+                if (site, reg) in cache:
+                    out[reg] = cache[(site, reg)]
+                    continue
+                run_to = block_of(graph, predecessors, site)
+                sub_vals = {}
+                if depth > 1:
+                    sub_probe = Path(rom, base)
+                    sub_start = list(sub_probe.regs)
+                    run(sub_probe, run_to, None)
+                    sub_names = {str(c) for c in z3_constants(sub_probe.regs[reg])}
+                    for c_expr in sub_probe.constraints:
+                        sub_names |= {str(c) for c in z3_constants(c_expr)}
+                    sub_used = {n for n in range(15) if str(sub_start[n]) in sub_names}
+                    sub_vals = resolve_defs(target_path, target_constraints, run_to, sub_used,
+                                            depth - 1, seen | {(target_block[0], reg)}, cache)
+                target_constraints.extend(fresh_state(target_path))
+                target_constraints.append(facts(target_path, states, run_to[0], value_condition))
+                for sr, sv in sub_vals.items():
+                    target_path.regs[sr] = sv
+                run(target_path, run_to, None)
+                out[reg] = target_path.regs[reg]
+                cache[(site, reg)] = out[reg]
+            return out
+
+        values = resolve_defs(path, constraints, block, used, 3, set(), {})
+        if values:
             constraints += fresh_state(path)
-            constraints.append(facts(path, states, run_to[0], value_condition))
-            run(path, run_to, None)
-            values[reg] = path.regs[reg]
-        constraints += fresh_state(path)
-        constraints.append(facts(path, states, block[0], value_condition))
-        for reg, value in values.items():
-            path.regs[reg] = value
-        run(path, block, target)
+            constraints.append(facts(path, states, block[0], value_condition))
+            for reg, value in values.items():
+                path.regs[reg] = value
+            run(path, block, target)
+            solver = z3.Solver()
+            solver.set('timeout', CHECK_TIMEOUT)
+            solver.add(*constraints, *path.constraints)
+            if solver.check() == z3.unsat:
+                return True
+    except Unmodelled:
+        pass
+    # Also check the single-predecessor straight-line chain ending at pc with
+    # RAM equality enabled (forget_ram=False), using dominating definitions
+    # resolved outside the chain (sound because each step in the chain has a
+    # single predecessor and calls reset path.mem).
+    chain = list(block)
+    while len(chain) < 48:
+        preds = predecessors.get(chain[0], [])
+        if (len(preds) != 1 or preds[0] in chain
+                or graph[preds[0]].insn.mnemonic == 'bl'
+                or len(graph[preds[0]].successors) > 2):
+            break
+        chain.insert(0, preds[0])
+    try:
+        probe2 = Path(rom, base)
+        start2 = list(probe2.regs)
+        run(probe2, chain, target)
+        used2 = set()
+        for constraint in probe2.constraints:
+            names = {str(c) for c in z3_constants(constraint)}
+            used2 |= {n for n in range(15) if str(start2[n]) in names}
+        path2 = Path(rom, base)
+        path2.forget_ram = True
+        constraints2 = []
+        values2 = resolve_defs(path2, constraints2, chain, used2, 3, set(), {}) if used2 else {}
+        constraints2 += fresh_state(path2)
+        constraints2.append(facts(path2, states, chain[0], value_condition))
+        for reg, value in values2.items():
+            path2.regs[reg] = value
+        path2.forget_ram = False
+        run(path2, chain, target)
     except Unmodelled:
         return False
-    solver = z3.Solver()
-    solver.set('timeout', CHECK_TIMEOUT)
-    solver.add(*constraints, *path.constraints)
-    return solver.check() == z3.unsat
+    solver2 = z3.Solver()
+    solver2.set('timeout', CHECK_TIMEOUT)
+    solver2.add(*constraints2, *path2.constraints)
+    return solver2.check() == z3.unsat
 
 
 def z3_constants(expr):
@@ -825,7 +1019,7 @@ def prove_dead(edge, *, rom, base, graph, states, entry, excluded=frozenset()):
         return True
     checks = 0
     deadline = time.monotonic() + MAX_SECONDS
-    pending = [(pc,)]
+    pending = [tuple(block_of(graph, predecessors, pc))]
     while pending:
         sequence = pending.pop()
         checks += 1
@@ -837,6 +1031,6 @@ def prove_dead(edge, *, rom, base, graph, states, entry, excluded=frozenset()):
         earlier = predecessors.get(first, ())
         if first == entry or not earlier or len(sequence) >= MAX_PATH:
             return False
-        pending.extend((before, *sequence) for before in earlier
-                       if (before, first) not in excluded)
+        pending.extend((*block_of(graph, predecessors, before), *sequence)
+                       for before in earlier if (before, first) not in excluded)
     return True
